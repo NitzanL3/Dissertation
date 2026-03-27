@@ -1,0 +1,130 @@
+data:
+  manifest_path: ./data/processed/phase2/manifests/windows_manifest.csv
+  label_map_path: ./data/processed/phase2/manifests/label_map.json
+  target_joints: ["pelvis_tilt", "hip_flexion_r", "knee_angle_r", "ankle_angle_r", "hip_flexion_l", "knee_angle_l", "ankle_angle_l"]
+  strict_target_check: true
+  allow_mismatched_checkpoint_targets: false
+  phase2_report_path: ./reports/phase2/phase2_preprocessing_report.md
+  fold_normalization:
+    enabled: true
+    mode: zscore
+    eps: 1e-8
+
+cv:
+  scheme: loso
+  subject_column: subject_id
+  seed: 42
+
+checkpoints:
+  baseline_student:
+    path_template: ./models/student_baseline/loso/{heldout_subject}/best.pt
+  distilled_student:
+    path_template: ./models/phase6_student_distilled/{run_name}/{heldout_subject}/best.pt
+    run_name: phase6_compact_kd_compact_200k_simple
+  teacher:
+    path_template: ./models/teacher/loso/{heldout_subject}/best.pt
+
+baseline_model:
+  tcn:
+    channels: [32, 32, 64]
+    kernel_size: 5
+    dropout: 0.2
+    conv_type: standard
+    bottleneck_ratio: null
+    conv_groups: null
+  bilstm:
+    hidden_size: 64
+    num_layers: 1
+    dropout: 0.1
+    bidirectional: true
+    rnn_type: bilstm
+  heads:
+    regression: true
+    classification: false
+
+distilled_model:
+  tcn:
+    channels: [48, 64, 64]
+    kernel_size: 5
+    dropout: 0.2
+    conv_type: standard
+    bottleneck_ratio: null
+    conv_groups: null
+  bilstm:
+    hidden_size: 96
+    num_layers: 1
+    dropout: 0.1
+    bidirectional: true
+    rnn_type: bigru
+  heads:
+    regression: true
+    classification: false
+
+teacher_model:
+  tcn:
+    channels: [64, 64, 128]
+    kernel_size: 5
+    dropout: 0.2
+  bilstm:
+    hidden_size: 128
+    num_layers: 1
+    dropout: 0.1
+  heads:
+    regression: true
+    classification: false
+
+assessment:
+  include_teacher: true
+
+evaluation:
+  batch_size: 128
+  device: auto
+  use_amp: false
+  allow_amp_on_mps: false
+  num_workers: 0
+
+robustness:
+  enabled: true
+  seed: 123
+  apply_before_normalization: true
+  quaternion:
+    enabled: true
+    group_size: 4
+    group_map: null
+  channel_grouping: split_half_if_even6
+  acc_channels: null
+  gyro_channels: null
+  perturbations:
+    - type: quat_rotation_jitter
+      sigma_deg: [0.0, 0.5, 1.0, 2.0, 5.0]
+    - type: quat_session_bias
+      bias_deg: [0.0, 1.0, 2.0, 5.0, 10.0]
+      per: window
+    - type: quat_drift_random_walk
+      drift_deg_per_step: [0.0, 0.05, 0.1, 0.2]
+    - type: quat_quantization
+      bits: [16, 12, 10, 8]
+    - type: gaussian_noise
+      sigma: [0.0, 0.01, 0.02, 0.05]
+      renormalize_quat_groups: true
+    - type: bias
+      levels: [0.0, 0.01, 0.02]
+    - type: drift
+      levels: [0.0, 0.01, 0.02]
+    - type: axis_rotation
+      levels: [0.0, 2.0, 5.0, 10.0]
+    - type: dropout
+      fill: linear
+      levels: [0.0, 0.05, 0.1, 0.2]
+
+stats:
+  method: wilcoxon
+  n_bootstrap: 5000
+  seed: 123
+
+outputs:
+  output_dir: ./reports/phase7
+  results_dir: ./results/phase7
+  make_plots: true
+  n_examples: 3
+  example_seed: 123

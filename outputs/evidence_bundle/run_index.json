@@ -1,0 +1,127 @@
+[
+  {
+    "run_name": "phase5_train_student_baseline_231222",
+    "phase": "phase5",
+    "model_type": "baseline",
+    "run_dir": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase5_train_student_baseline_231222",
+    "config_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase5_train_student_baseline_231222/config_snapshot.yaml",
+    "metrics_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase5_train_student_baseline_231222/metrics.json",
+    "tables_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase5_train_student_baseline_231222/tables",
+    "plots_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase5_train_student_baseline_231222/plots",
+    "git_hash": "unknown",
+    "files": {
+      "root": [
+        "command.txt",
+        "config_snapshot.yaml",
+        "git_commit.txt",
+        "logs.txt",
+        "metrics.json"
+      ],
+      "tables": [
+        "per_subject_metrics.csv"
+      ],
+      "plots": [
+        "error_hist.png",
+        "pred_vs_true.png",
+        "rmse_per_joint.png",
+        "rmse_per_subject.png"
+      ]
+    }
+  },
+  {
+    "run_name": "phase6_compact_kd_compact_250k_simple",
+    "phase": "phase6",
+    "model_type": "kd",
+    "run_dir": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-19/phase6_train_student_distilled_102007/phase6_compact_kd_compact_250k_simple",
+    "config_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-19/phase6_train_student_distilled_102007/phase6_compact_kd_compact_250k_simple/config_snapshot.json",
+    "metrics_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-19/phase6_train_student_distilled_102007/phase6_compact_kd_compact_250k_simple/metrics.json",
+    "tables_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-19/phase6_train_student_distilled_102007/phase6_compact_kd_compact_250k_simple/tables",
+    "plots_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-19/phase6_train_student_distilled_102007/phase6_compact_kd_compact_250k_simple/plots",
+    "git_hash": "unknown",
+    "files": {
+      "root": [
+        "command.txt",
+        "config_snapshot.json",
+        "git_commit.txt",
+        "metrics.json",
+        "phase6_results.md"
+      ],
+      "tables": [
+        "per_subject_metrics.csv"
+      ],
+      "plots": [
+        "error_hist.png",
+        "learning_curves.png",
+        "pred_vs_true.png",
+        "rmse_per_joint.png",
+        "rmse_per_subject.png"
+      ]
+    }
+  },
+  {
+    "run_name": "phase4_train_teacher_184944",
+    "phase": "phase4",
+    "model_type": "teacher",
+    "run_dir": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase4_train_teacher_184944",
+    "config_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase4_train_teacher_184944/config_snapshot.yaml",
+    "metrics_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase4_train_teacher_184944/metrics.json",
+    "tables_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase4_train_teacher_184944/tables",
+    "plots_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-05/phase4_train_teacher_184944/plots",
+    "git_hash": "unknown",
+    "files": {
+      "root": [
+        "command.txt",
+        "config_snapshot.yaml",
+        "git_commit.txt",
+        "logs.txt",
+        "metrics.json"
+      ],
+      "tables": [
+        "per_subject_metrics.csv"
+      ],
+      "plots": [
+        "error_hist.png",
+        "pred_vs_true.png",
+        "rmse_per_joint.png",
+        "rmse_per_subject.png"
+      ]
+    }
+  },
+  {
+    "run_name": "phase8_interpretability_153009",
+    "phase": "phase8",
+    "model_type": "interpretability",
+    "run_dir": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-21/phase8_interpretability_153009",
+    "config_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-21/phase8_interpretability_153009/config_snapshot.yaml",
+    "metrics_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-21/phase8_interpretability_153009/metrics.json",
+    "tables_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-21/phase8_interpretability_153009/tables",
+    "plots_path": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-21/phase8_interpretability_153009/plots",
+    "git_hash": "unknown",
+    "files": {
+      "root": [
+        "Summary.md",
+        "command.txt",
+        "config_snapshot.yaml",
+        "git_commit.txt",
+        "logs.txt",
+        "metrics.json",
+        "phase8_report.md"
+      ],
+      "tables": [
+        "attribution_by_joint.csv",
+        "attribution_summary.csv",
+        "example_windows_index.csv"
+      ],
+      "plots": [
+        "by_joint_channel_importance",
+        "channel_importance_bar.png",
+        "channel_importance_bar_kd.png",
+        "examples",
+        "time_importance_curve.png",
+        "time_importance_curve_kd.png",
+        "time_x_channel_heatmap.png",
+        "time_x_channel_heatmap_kd.png"
+      ]
+    }
+  }
+]

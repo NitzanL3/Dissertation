@@ -1,0 +1,110 @@
+{
+  "graph_version": "1.0",
+  "nodes": [
+    {"id": "n_run_experiment", "type": "Script", "name": "run_experiment.py", "path": "run_experiment.py"},
+    {"id": "n_phase1", "type": "Script", "name": "phase1_dataset_audit", "path": "scripts/phase1_dataset_audit.py"},
+    {"id": "n_phase2", "type": "Script", "name": "phase2_preprocess", "path": "scripts/phase2_preprocess.py"},
+    {"id": "n_phase4", "type": "Script", "name": "phase4_train_teacher", "path": "scripts/phase4_train_teacher.py"},
+    {"id": "n_phase5", "type": "Script", "name": "phase5_train_student_baseline", "path": "scripts/phase5_train_student_baseline.py"},
+    {"id": "n_phase6", "type": "Script", "name": "phase6_train_student_distilled", "path": "scripts/phase6_train_student_distilled.py"},
+    {"id": "n_phase7", "type": "Script", "name": "phase7_evaluate_robustness", "path": "scripts/phase7_evaluate_robustness.py"},
+
+    {"id": "n_cfg2", "type": "Config", "name": "configs/phase2.yaml", "path": "configs/phase2.yaml"},
+    {"id": "n_cfg4", "type": "Config", "name": "configs/phase4_teacher.yaml", "path": "configs/phase4_teacher.yaml"},
+    {"id": "n_cfg5", "type": "Config", "name": "configs/phase5_student_baseline.yaml", "path": "configs/phase5_student_baseline.yaml"},
+    {"id": "n_cfg6", "type": "Config", "name": "configs/phase6_student_distilled.yaml", "path": "configs/phase6_student_distilled.yaml"},
+    {"id": "n_cfg7", "type": "Config", "name": "configs/phase7_eval_robustness.yaml", "path": "configs/phase7_eval_robustness.yaml"},
+
+    {"id": "n_idx", "type": "Artifact", "name": "dataset_index.json", "path": "reports/phase1/dataset_index.json"},
+    {"id": "n_windows", "type": "Dataset", "name": "window NPZ files", "path": "data/processed/phase2/windows/*.npz"},
+    {"id": "n_manifest", "type": "Dataset", "name": "windows_manifest.csv", "path": "data/processed/phase2/manifests/windows_manifest.csv"},
+    {"id": "n_label_map", "type": "Artifact", "name": "label_map.json", "path": "data/processed/phase2/manifests/label_map.json"},
+
+    {"id": "n_io", "type": "PreprocessStep", "name": "I/O + column selection", "path": "src/gaitkd/io.py"},
+    {"id": "n_preprocess", "type": "PreprocessStep", "name": "align/resample/filter/normalize", "path": "src/gaitkd/preprocess.py"},
+    {"id": "n_segment", "type": "Windowing", "name": "fixed_windows", "path": "src/gaitkd/segment.py"},
+    {"id": "n_dataset_write", "type": "Artifact", "name": "save_window_npz/write_manifest", "path": "src/gaitkd/dataset.py"},
+
+    {"id": "n_teacher_model", "type": "Model", "name": "TeacherModel", "path": "src/gaitkd/models/teacher.py"},
+    {"id": "n_student_model", "type": "Model", "name": "StudentModel", "path": "src/gaitkd/models/student.py"},
+    {"id": "n_distill_loss", "type": "Loss", "name": "DistillationLoss", "path": "src/gaitkd/distillation.py"},
+    {"id": "n_eval_metrics", "type": "Metric", "name": "rmse/r2 metrics", "path": "src/gaitkd/eval.py"},
+    {"id": "n_robustness", "type": "PreprocessStep", "name": "robustness perturbations", "path": "src/gaitkd/robustness.py"},
+    {"id": "n_stats", "type": "Metric", "name": "bootstrap + paired tests", "path": "src/gaitkd/stats.py"},
+
+    {"id": "n_teacher_ckpt", "type": "Artifact", "name": "teacher checkpoints", "path": "models/teacher/loso/<subject>/best.pt"},
+    {"id": "n_baseline_ckpt", "type": "Artifact", "name": "baseline checkpoints", "path": "models/student_baseline/loso/<subject>/best.pt"},
+    {"id": "n_kd_ckpt", "type": "Artifact", "name": "distilled checkpoints", "path": "models/phase6_student_distilled/<run>/<subject>/best.pt"},
+    {"id": "n_teacher_cache", "type": "Artifact", "name": "teacher cache", "path": "data/processed/phase6/teacher_cache/<subject>/*.npz"},
+
+    {"id": "n_results4", "type": "Artifact", "name": "teacher_loso_metrics.csv", "path": "results/phase4/teacher_loso_metrics.csv"},
+    {"id": "n_results5", "type": "Artifact", "name": "student_baseline_loso_metrics.csv", "path": "results/phase5/student_baseline_loso_metrics.csv"},
+    {"id": "n_results6", "type": "Artifact", "name": "student_distilled_loso_metrics.csv", "path": "results/phase6/<run>/student_distilled_loso_metrics.csv"},
+    {"id": "n_clean_summary", "type": "Artifact", "name": "clean_summary.csv", "path": "runs/<date>/<run>/tables/clean_summary.csv"},
+    {"id": "n_robust_summary", "type": "Artifact", "name": "robustness_summary.csv", "path": "runs/<date>/<run>/tables/robustness_summary.csv"},
+    {"id": "n_paired_stats", "type": "Artifact", "name": "paired_stats_rmse.csv", "path": "runs/<date>/<run>/tables/paired_stats_rmse.csv"}
+  ],
+  "edges": [
+    {"from": "n_run_experiment", "to": "n_phase1", "relation": "dispatches", "evidence": "run_experiment.py:12"},
+    {"from": "n_run_experiment", "to": "n_phase2", "relation": "dispatches", "evidence": "run_experiment.py:13"},
+    {"from": "n_run_experiment", "to": "n_phase4", "relation": "dispatches", "evidence": "run_experiment.py:15"},
+    {"from": "n_run_experiment", "to": "n_phase5", "relation": "dispatches", "evidence": "run_experiment.py:16"},
+    {"from": "n_run_experiment", "to": "n_phase6", "relation": "dispatches", "evidence": "run_experiment.py:17"},
+    {"from": "n_run_experiment", "to": "n_phase7", "relation": "dispatches", "evidence": "run_experiment.py:18"},
+
+    {"from": "n_cfg2", "to": "n_phase2", "relation": "configures", "evidence": "scripts/phase2_preprocess.py:429-435"},
+    {"from": "n_cfg4", "to": "n_phase4", "relation": "configures", "evidence": "scripts/phase4_train_teacher.py:365-372"},
+    {"from": "n_cfg5", "to": "n_phase5", "relation": "configures", "evidence": "scripts/phase5_train_student_baseline.py:357-364"},
+    {"from": "n_cfg6", "to": "n_phase6", "relation": "configures", "evidence": "scripts/phase6_train_student_distilled.py:1300-1307"},
+    {"from": "n_cfg7", "to": "n_phase7", "relation": "configures", "evidence": "scripts/phase7_evaluate_robustness.py:981-987"},
+
+    {"from": "n_phase1", "to": "n_idx", "relation": "produces", "evidence": "scripts/phase1_dataset_audit.py:1060-1063"},
+    {"from": "n_idx", "to": "n_phase2", "relation": "input_to", "evidence": "scripts/phase2_preprocess.py:472-478"},
+
+    {"from": "n_phase2", "to": "n_io", "relation": "calls", "evidence": "scripts/phase2_preprocess.py:34-39"},
+    {"from": "n_phase2", "to": "n_preprocess", "relation": "calls", "evidence": "scripts/phase2_preprocess.py:40-47"},
+    {"from": "n_phase2", "to": "n_segment", "relation": "calls", "evidence": "scripts/phase2_preprocess.py:49"},
+    {"from": "n_phase2", "to": "n_dataset_write", "relation": "calls", "evidence": "scripts/phase2_preprocess.py:50"},
+
+    {"from": "n_io", "to": "n_preprocess", "relation": "feeds_dataframe", "evidence": "scripts/phase2_preprocess.py:626-633"},
+    {"from": "n_preprocess", "to": "n_segment", "relation": "feeds_arrays", "evidence": "scripts/phase2_preprocess.py:715-756"},
+    {"from": "n_segment", "to": "n_dataset_write", "relation": "window_payload", "evidence": "scripts/phase2_preprocess.py:763-798"},
+
+    {"from": "n_phase2", "to": "n_windows", "relation": "produces", "evidence": "scripts/phase2_preprocess.py:771-772"},
+    {"from": "n_phase2", "to": "n_manifest", "relation": "produces", "evidence": "scripts/phase2_preprocess.py:863-864"},
+    {"from": "n_phase2", "to": "n_label_map", "relation": "produces", "evidence": "scripts/phase2_preprocess.py:559-560"},
+
+    {"from": "n_manifest", "to": "n_phase4", "relation": "input_to", "evidence": "scripts/phase4_train_teacher.py:388-391"},
+    {"from": "n_phase4", "to": "n_teacher_model", "relation": "instantiates", "evidence": "scripts/phase4_train_teacher.py:553-559"},
+    {"from": "n_phase4", "to": "n_eval_metrics", "relation": "computes_with", "evidence": "scripts/phase4_train_teacher.py:33"},
+    {"from": "n_phase4", "to": "n_teacher_ckpt", "relation": "produces", "evidence": "scripts/phase4_train_teacher.py:643-647"},
+    {"from": "n_phase4", "to": "n_results4", "relation": "produces", "evidence": "scripts/phase4_train_teacher.py:688-689"},
+
+    {"from": "n_manifest", "to": "n_phase5", "relation": "input_to", "evidence": "scripts/phase5_train_student_baseline.py:381-383"},
+    {"from": "n_phase5", "to": "n_student_model", "relation": "instantiates", "evidence": "scripts/phase5_train_student_baseline.py:512-518"},
+    {"from": "n_phase5", "to": "n_eval_metrics", "relation": "computes_with", "evidence": "scripts/phase5_train_student_baseline.py:32"},
+    {"from": "n_phase5", "to": "n_baseline_ckpt", "relation": "produces", "evidence": "scripts/phase5_train_student_baseline.py:550-554"},
+    {"from": "n_phase5", "to": "n_results5", "relation": "produces", "evidence": "scripts/phase5_train_student_baseline.py:582-583"},
+
+    {"from": "n_manifest", "to": "n_phase6", "relation": "input_to", "evidence": "scripts/phase6_train_student_distilled.py:709-711"},
+    {"from": "n_phase6", "to": "n_student_model", "relation": "instantiates", "evidence": "scripts/phase6_train_student_distilled.py:905-911"},
+    {"from": "n_phase6", "to": "n_teacher_model", "relation": "loads_for_kd", "evidence": "scripts/phase6_train_student_distilled.py:918-923"},
+    {"from": "n_phase6", "to": "n_distill_loss", "relation": "uses", "evidence": "scripts/phase6_train_student_distilled.py:994"},
+    {"from": "n_teacher_ckpt", "to": "n_phase6", "relation": "input_to", "evidence": "scripts/phase6_train_student_distilled.py:916-917"},
+    {"from": "n_baseline_ckpt", "to": "n_phase6", "relation": "comparison_input", "evidence": "scripts/phase6_train_student_distilled.py:1080-1095"},
+    {"from": "n_phase6", "to": "n_teacher_cache", "relation": "produces_or_reads", "evidence": "scripts/phase6_train_student_distilled.py:951-983"},
+    {"from": "n_phase6", "to": "n_kd_ckpt", "relation": "produces", "evidence": "scripts/phase6_train_student_distilled.py:1050-1054"},
+    {"from": "n_phase6", "to": "n_results6", "relation": "produces", "evidence": "scripts/phase6_train_student_distilled.py:1147-1148"},
+
+    {"from": "n_manifest", "to": "n_phase7", "relation": "input_to", "evidence": "scripts/phase7_evaluate_robustness.py:416-418"},
+    {"from": "n_baseline_ckpt", "to": "n_phase7", "relation": "eval_input", "evidence": "scripts/phase7_evaluate_robustness.py:527-537"},
+    {"from": "n_kd_ckpt", "to": "n_phase7", "relation": "eval_input", "evidence": "scripts/phase7_evaluate_robustness.py:528-537"},
+    {"from": "n_teacher_ckpt", "to": "n_phase7", "relation": "eval_input", "evidence": "scripts/phase7_evaluate_robustness.py:529-539"},
+    {"from": "n_phase7", "to": "n_robustness", "relation": "applies", "evidence": "scripts/phase7_evaluate_robustness.py:44"},
+    {"from": "n_phase7", "to": "n_eval_metrics", "relation": "computes_with", "evidence": "scripts/phase7_evaluate_robustness.py:33"},
+    {"from": "n_phase7", "to": "n_stats", "relation": "paired_stats", "evidence": "scripts/phase7_evaluate_robustness.py:45"},
+    {"from": "n_phase7", "to": "n_clean_summary", "relation": "produces", "evidence": "scripts/phase7_evaluate_robustness.py:789-790"},
+    {"from": "n_phase7", "to": "n_robust_summary", "relation": "produces", "evidence": "scripts/phase7_evaluate_robustness.py:816-817"},
+    {"from": "n_phase7", "to": "n_paired_stats", "relation": "produces", "evidence": "scripts/phase7_evaluate_robustness.py:847-848"}
+  ]
+}

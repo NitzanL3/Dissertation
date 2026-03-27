@@ -1,0 +1,198 @@
+# Figure Catalog
+
+No figures logged yet. This file will be appended automatically after runs.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/ziri_ng_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/ziri_ng_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/ziri_ng_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/ziri_rgs_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/ziri_rgs_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/ziri_rgs_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/gregers_ng_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/gregers_ng_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/gregers_ng_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/gregers_rd_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/gregers_rd_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/gregers_rd_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/neves_rd_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/neves_rd_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/neves_rd_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/neves_gwo_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/neves_gwo_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_180239/plots/neves_gwo_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase2_preprocess_180248/plots/austra_ng_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_180248/plots/austra_gwo_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_180248/plots/austra_rgs_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_180248/plots/darryl_ng_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_180248/plots/darryl_gwo_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_180248/plots/darryl_rgs_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/ziri_ng_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/ziri_ng_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/ziri_ng_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/ziri_rgs_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/ziri_rgs_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/ziri_rgs_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/gregers_ng_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/gregers_ng_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/gregers_ng_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/gregers_rd_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/gregers_rd_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/gregers_rd_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/neves_rd_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/neves_rd_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/neves_rd_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/neves_gwo_imu_quat.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/neves_gwo_joint_angles.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase1_dataset_audit_184824/plots/neves_gwo_labels.png: Phase 1 example modality plot for dataset audit.
+- runs/2026-02-05/phase2_preprocess_184833/plots/austra_ng_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_184833/plots/austra_gwo_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_184833/plots/austra_rgs_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_184833/plots/darryl_ng_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_184833/plots/darryl_gwo_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase2_preprocess_184833/plots/darryl_rgs_resample.png: Preprocessing QC: IMU/angles before vs after resampling for an example trial.
+- runs/2026-02-05/phase4_train_teacher_184944/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (teacher model).
+- runs/2026-02-05/phase4_train_teacher_184944/plots/rmse_per_joint.png: Per-joint RMSE averaged across LOSO folds (teacher model).
+- runs/2026-02-05/phase4_train_teacher_184944/plots/pred_vs_true.png: Predicted vs true scatter (teacher model, joint 0).
+- runs/2026-02-05/phase4_train_teacher_184944/plots/error_hist.png: Distribution of prediction errors (teacher model).
+- runs/2026-02-05/phase5_train_student_baseline_231222/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student baseline).
+- runs/2026-02-05/phase5_train_student_baseline_231222/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student baseline).
+- runs/2026-02-05/phase5_train_student_baseline_231222/plots/pred_vs_true.png: Predicted vs true scatter (student baseline, joint 0).
+- runs/2026-02-05/phase5_train_student_baseline_231222/plots/error_hist.png: Distribution of prediction errors (student baseline).
+- runs/2026-02-14/phase6_train_student_distilled_111314/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student distilled).
+- runs/2026-02-14/phase6_train_student_distilled_111314/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student distilled).
+- runs/2026-02-14/phase6_train_student_distilled_111314/plots/learning_curves.png: Learning curves (train/val RMSE, mean across folds).
+- runs/2026-02-14/phase6_train_student_distilled_111314/plots/pred_vs_true.png: Predicted vs true scatter (student distilled, joint 0).
+- runs/2026-02-14/phase6_train_student_distilled_111314/plots/error_hist.png: Distribution of prediction errors (student distilled).
+- runs/2026-02-17/phase6_train_student_distilled_164533/phase6_distilled_a0p6_T1p0_b0p1_capmedium/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student distilled, best grid run).
+- runs/2026-02-17/phase6_train_student_distilled_164533/phase6_distilled_a0p6_T1p0_b0p1_capmedium/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student distilled, best grid run).
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-02-20/phase7_evaluate_robustness_165843/plots/example_2.png: Phase 7 plot: example_2.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_quat_drift_random_walk.png: Phase 7 plot: robustness_quat_drift_random_walk.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_quat_quantization.png: Phase 7 plot: robustness_quat_quantization.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_quat_rotation_jitter.png: Phase 7 plot: robustness_quat_rotation_jitter.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/robustness_quat_session_bias.png: Phase 7 plot: robustness_quat_session_bias.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-02-21/phase7_evaluate_robustness_115140/plots/example_2.png: Phase 7 plot: example_2.png
+- runs/2026-02-21/phase8_interpretability_153009/plots/channel_importance_bar_kd.png: Phase 8 channel importance (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- runs/2026-02-21/phase8_interpretability_153009/plots/time_importance_curve_kd.png: Phase 8 time importance (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- runs/2026-02-21/phase8_interpretability_153009/plots/time_x_channel_heatmap_kd.png: Phase 8 time-channel heatmap (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_knee_angle_r.png: Phase 8 joint importance knee_angle_r (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_knee_angle_l.png: Phase 8 joint importance knee_angle_l (kd)
+- runs/2026-02-21/phase8_interpretability_153009/plots/by_joint_channel_importance/kd_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (kd)
+- runs/2026-02-28/phase9_efficiency_deployment_125008/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-07/phase9_efficiency_kd_compact_550k_est/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-07/phase9_efficiency_kd_compact_450k_est/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-07/phase9_efficiency_kd_compact_350k_est/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-07/phase9_efficiency_kd_compact_250k_est/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-07/phase9_efficiency_kd_compact_150k_est/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-13/phase6_450k_full_single_run/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student distilled).
+- runs/2026-03-13/phase6_450k_full_single_run/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student distilled).
+- runs/2026-03-13/phase6_450k_full_single_run/plots/learning_curves.png: Learning curves (train/val RMSE, mean across folds).
+- runs/2026-03-13/phase6_450k_full_single_run/plots/pred_vs_true.png: Predicted vs true scatter (student distilled, joint 0).
+- runs/2026-03-13/phase6_450k_full_single_run/plots/error_hist.png: Distribution of prediction errors (student distilled).
+- runs/2026-03-15/phase9_250k_gru/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-15/phase9_450k_bigru_full/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-03-15/phase7_450k_bigru/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-03-15/phase7_450k_bigru/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_quat_drift_random_walk.png: Phase 7 plot: robustness_quat_drift_random_walk.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_quat_quantization.png: Phase 7 plot: robustness_quat_quantization.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_quat_rotation_jitter.png: Phase 7 plot: robustness_quat_rotation_jitter.png
+- runs/2026-03-15/phase7_450k_bigru/plots/robustness_quat_session_bias.png: Phase 7 plot: robustness_quat_session_bias.png
+- runs/2026-03-15/phase7_450k_bigru/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-03-15/phase7_450k_bigru/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-03-15/phase7_450k_bigru/plots/example_2.png: Phase 7 plot: example_2.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_quat_drift_random_walk.png: Phase 7 plot: robustness_quat_drift_random_walk.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_quat_quantization.png: Phase 7 plot: robustness_quat_quantization.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_quat_rotation_jitter.png: Phase 7 plot: robustness_quat_rotation_jitter.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/robustness_quat_session_bias.png: Phase 7 plot: robustness_quat_session_bias.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-03-15/phase7_550k_bilstm/plots/example_2.png: Phase 7 plot: example_2.png
+- runs/2026-03-15/phase8_450k_bigru/plots/channel_importance_bar_kd.png: Phase 8 channel importance (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- runs/2026-03-15/phase8_450k_bigru/plots/time_importance_curve_kd.png: Phase 8 time importance (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- runs/2026-03-15/phase8_450k_bigru/plots/time_x_channel_heatmap_kd.png: Phase 8 time-channel heatmap (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_knee_angle_r.png: Phase 8 joint importance knee_angle_r (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_knee_angle_l.png: Phase 8 joint importance knee_angle_l (kd)
+- runs/2026-03-15/phase8_450k_bigru/plots/by_joint_channel_importance/kd_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/channel_importance_bar_kd.png: Phase 8 channel importance (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- runs/2026-03-15/phase8_550k_bilstm/plots/time_importance_curve_kd.png: Phase 8 time importance (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- runs/2026-03-15/phase8_550k_bilstm/plots/time_x_channel_heatmap_kd.png: Phase 8 time-channel heatmap (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_knee_angle_r.png: Phase 8 joint importance knee_angle_r (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_knee_angle_l.png: Phase 8 joint importance knee_angle_l (kd)
+- runs/2026-03-15/phase8_550k_bilstm/plots/by_joint_channel_importance/kd_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (kd)
+- runs/2026-03-15/phase7_200k_bigru/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-03-15/phase7_200k_bigru/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_quat_drift_random_walk.png: Phase 7 plot: robustness_quat_drift_random_walk.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_quat_quantization.png: Phase 7 plot: robustness_quat_quantization.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_quat_rotation_jitter.png: Phase 7 plot: robustness_quat_rotation_jitter.png
+- runs/2026-03-15/phase7_200k_bigru/plots/robustness_quat_session_bias.png: Phase 7 plot: robustness_quat_session_bias.png
+- runs/2026-03-15/phase7_200k_bigru/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-03-15/phase7_200k_bigru/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-03-15/phase7_200k_bigru/plots/example_2.png: Phase 7 plot: example_2.png
+- runs/2026-03-16/phase8_200k_bigru/plots/channel_importance_bar_kd.png: Phase 8 channel importance (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- runs/2026-03-16/phase8_200k_bigru/plots/time_importance_curve_kd.png: Phase 8 time importance (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- runs/2026-03-16/phase8_200k_bigru/plots/time_x_channel_heatmap_kd.png: Phase 8 time-channel heatmap (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_knee_angle_r.png: Phase 8 joint importance knee_angle_r (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_knee_angle_l.png: Phase 8 joint importance knee_angle_l (kd)
+- runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (kd)
+- runs/2026-03-16/phase9_200k_bigru/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.

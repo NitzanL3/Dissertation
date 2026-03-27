@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+.vscode/
+
+# Python
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Local experiment state
+runs/
+models/
+data/
+
+# Generated files and logs
+*.log
+*.tmp
+
+# Notebook and checkpoint noise
+.ipynb_checkpoints/

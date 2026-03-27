@@ -1,0 +1,72 @@
+data_root: ./data
+phase1_index_json: ./reports/phase1/dataset_index.json
+
+output_dir: ./reports/phase2
+processed_dir: ./data/processed/phase2
+
+random_seed: 42
+logging_level: INFO
+
+max_subjects: 999
+max_trials_per_subject: 999
+exclude_subjects: []
+exclude_trials: []
+
+target_joint_preset: "generalise_all" # options: null|generalise_all|custom
+target_joints: ["pelvis_tilt", "hip_flexion_r", "knee_angle_r", "ankle_angle_r", "hip_flexion_l", "knee_angle_l", "ankle_angle_l"]
+strict_target_check: true
+allowed_tasks: ["NG", "GWO", "RGS"]
+excluded_tasks: ["RD"]
+
+resample_hz: 100
+imu_lowpass_hz: null
+angles_lowpass_hz: null
+filter_order: 4
+
+normalise: "none"
+normalise_scope: "subject" # normalization deferred to train-only fold normalization
+imu_select_mode: "strict" # auto = legacy, strict/permissive require explicit modalities
+imu_modalities: ["quat"]
+# IMU file selection rules
+imu_required_substrings: ["segment_registered"]
+imu_prefer_substrings: ["segment_registered"]
+imu_allowed_extensions: [".csv"]
+# imu_column_patterns:
+#   acc: ["acc*", "re:accel", "re:linacc"]
+#   gyro: ["gyro*", "re:angvel"]
+#   quat: ["re:.*_qw", "re:.*_qx", "re:.*_qy", "re:.*_qz"]
+# expected_imu_dim: null
+imu_channels:
+  acc: ["acc_x", "acc_y", "acc_z"]
+  gyro: ["gyro_x", "gyro_y", "gyro_z"]
+
+segmentation:
+  mode: "fixed_windows"
+  window_seconds: 2.0
+  hop_seconds: 0.5
+  min_window_seconds: 1.5
+  pad_mode: "edge"
+  drop_incomplete: true
+  gait_event_source: "auto"
+
+alignment:
+  max_start_offset_seconds: 0.25
+  max_end_offset_seconds: 0.25
+  allow_trim: true
+  allow_interpolate: true
+
+save_format: "npz"
+max_windows_per_trial: null
+debug_n_trials: null
+
+# Joint-angle file selection rules
+angles_required_substrings: ["ik_segment_registered_imu_data_"]
+angles_exclude_substrings: ["orientationerrors"]
+angles_allowed_extensions: [".mot"]
+
+# Label file selection rules
+labels_required_prefix: "timestamps_"
+
+plots:
+  n_example_trials: 6
+  max_points: 4000

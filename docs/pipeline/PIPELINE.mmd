@@ -1,0 +1,97 @@
+# Execution Flow
+
+```mermaid
+flowchart TD
+  A[run_experiment.py\nphase dispatch] --> B1[scripts/phase1_dataset_audit.py]
+  A --> B2[scripts/phase2_preprocess.py]
+  A --> B4[scripts/phase4_train_teacher.py]
+  A --> B5[scripts/phase5_train_student_baseline.py]
+  A --> B6[scripts/phase6_train_student_distilled.py]
+  A --> B7[scripts/phase7_evaluate_robustness.py]
+  A --> B8[scripts/phase8_interpretability.py]
+  A --> B9[scripts/phase9_efficiency_deployment.py]
+
+  C1[reports/phase1/dataset_index.json] --> B2
+  B2 --> C2[data/processed/phase2/windows/*.npz]
+  B2 --> C3[data/processed/phase2/manifests/windows_manifest.csv]
+  B2 --> C4[data/processed/phase2/manifests/label_map.json]
+
+  C3 --> B4
+  B4 --> D1[models/teacher/loso/<subject>/best.pt]
+  B4 --> D2[results/phase4/teacher_loso_metrics.csv]
+
+  C3 --> B5
+  B5 --> E1[models/student_baseline/loso/<subject>/best.pt]
+  B5 --> E2[results/phase5/student_baseline_loso_metrics.csv]
+
+  C3 --> B6
+  D1 --> B6
+  E1 --> B6
+  B6 --> F1[models/phase6_student_distilled/<run>/<subject>/best.pt]
+  B6 --> F2[results/phase6/<run>/student_distilled_loso_metrics.csv]
+  B6 --> F3[data/processed/phase6/teacher_cache/<subject>/*.npz]
+
+  C3 --> B7
+  E1 --> B7
+  F1 --> B7
+  D1 --> B7
+  B7 --> G1[runs/.../tables/clean_summary.csv]
+  B7 --> G2[runs/.../tables/robustness_summary.csv]
+  B7 --> G3[runs/.../tables/paired_stats_rmse.csv]
+
+  C3 --> B8
+  E1 --> B8
+  F1 --> B8
+  B8 --> H1[runs/.../tables/attribution_summary.csv]
+
+  C3 --> B9
+  D1 --> B9
+  E1 --> B9
+  F1 --> B9
+  B9 --> I1[runs/.../tables/efficiency_summary.csv]
+```
+
+# Data Flow
+
+```mermaid
+flowchart LR
+  R[Raw data files\nCSV/MOT/STO/timestamps] --> P1[Phase 1 index build]
+  P1 --> IDX[dataset_index.json]
+
+  IDX --> P2A[File selection\nIMU/angles/labels]
+  P2A --> P2B[Time standardization\nalign_and_trim]
+  P2B --> P2C[Resample to 100 Hz\noptional lowpass]
+  P2C --> P2D[IMU column selection\n+ target joints]
+  P2D --> P2E[Normalization\n(none/zscore/robust)]
+  P2E --> P2F[Fixed windows\nT=2.0s S=0.5s]
+  P2F --> WIN[window NPZs\nimu(T,C), angles(T,J), time(T)]
+  P2F --> MAN[windows_manifest.csv]
+
+  WIN --> TCH[Teacher training (angles->angles)]
+  WIN --> STU[Student training (imu->angles)]
+  WIN --> KD[Distillation training\nstudent + teacher outputs]
+
+  TCH --> TCKPT[teacher checkpoints]
+  STU --> SCKPT[baseline checkpoints]
+  KD --> KCKPT[distilled checkpoints]
+  KD --> KCACHE[teacher cache NPZ]
+
+  WIN --> EVAL[Phase 7 eval]
+  TCKPT --> EVAL
+  SCKPT --> EVAL
+  KCKPT --> EVAL
+  EVAL --> CLEAN[clean metrics by fold]
+  EVAL --> ROB[robustness by perturbation level]
+  EVAL --> PAIRED[paired KD-vs-baseline stats]
+
+  WIN --> INTP[Phase 8 interpretability]
+  SCKPT --> INTP
+  KCKPT --> INTP
+  INTP --> ATTR[attribution tables/plots]
+
+  WIN --> EFF[Phase 9 efficiency]
+  TCKPT --> EFF
+  SCKPT --> EFF
+  KCKPT --> EFF
+  EFF --> LAT[latency + footprint tables]
+```

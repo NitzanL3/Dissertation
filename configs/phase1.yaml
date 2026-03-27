@@ -1,0 +1,10 @@
+data_root: ./data
+max_subjects_to_scan: 999
+n_example_subjects: 3
+n_example_trials_per_subject: 2
+random_seed: 42
+output_dir: ./reports/phase1
+plotting:
+  imu_channels_to_plot: [acc, gyro]
+  max_points: 5000
+logging_level: INFO

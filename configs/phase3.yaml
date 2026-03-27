@@ -1,0 +1,32 @@
+# Inputs
+phase2_processed_dir: ./data/processed/phase2
+phase2_manifest: ./data/processed/phase2/manifests/windows_manifest.csv
+phase2_label_map: ./data/processed/phase2/manifests/label_map.json
+# Outputs
+output_dir: ./reports/phase3
+augmented_dir: ./data/augmented/phase3
+# Placeholder controls
+enabled: false
+dry_run: true
+random_seed: 42
+logging_level: INFO
+# Future OpenSim augmentation parameters (document-only for now)
+opensim:
+  models_dir: ./data/opensim_models
+  motions_dir: ./data/opensim_motions
+  n_synthetic_samples: 250
+  perturbations:
+    reduced_rom:
+      enabled: true
+      rom_scale_range: [0.6, 0.9]
+    timing_delay:
+      enabled: true
+      delay_ms_range: [-80, 80]
+    asymmetry:
+      enabled: true
+      side: ["left", "right"]
+      scale_range: [0.7, 1.3]
+  imu_simulation:
+    enabled: true
+    output_format: npz
+    sensors_expected: 9
