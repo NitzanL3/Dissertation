@@ -1,0 +1,84 @@
+{
+  "rmse_yhat_vs_x": 3.5111801624298096,
+  "mae_yhat_vs_x": 1.6718552112579346,
+  "per_joint_rmse_yhat_vs_x": {
+    "pelvis_tilt": 1.5756200551986694,
+    "hip_flexion_r": 3.036553144454956,
+    "knee_angle_r": 6.16757345199585,
+    "ankle_angle_r": 2.4676363468170166,
+    "hip_flexion_l": 3.3897509574890137,
+    "knee_angle_l": 3.6131021976470947,
+    "ankle_angle_l": 2.0482475757598877
+  },
+  "per_joint_mae_yhat_vs_x": {
+    "pelvis_tilt": 1.0040181875228882,
+    "hip_flexion_r": 1.8440344333648682,
+    "knee_angle_r": 2.63600754737854,
+    "ankle_angle_r": 1.3741750717163086,
+    "hip_flexion_l": 2.1036911010742188,
+    "knee_angle_l": 1.6816025972366333,
+    "ankle_angle_l": 1.02200186252594
+  },
+  "max_abs_deviation": 219.86708068847656,
+  "thresholds": {
+    "gt_0.5_deg_pct": 72.35503400399573,
+    "gt_1_deg_pct": 50.83230076887373,
+    "gt_2_deg_pct": 25.480359413153593
+  },
+  "pearson_overall": 0.9861740501254869,
+  "pearson_per_joint": {
+    "pelvis_tilt": 0.9857591933084574,
+    "hip_flexion_r": 0.9887626827586743,
+    "knee_angle_r": 0.9798500491226811,
+    "ankle_angle_r": 0.9879391982890496,
+    "hip_flexion_l": 0.9792886313870345,
+    "knee_angle_l": 0.9775570409653281,
+    "ankle_angle_l": 0.9846567215355492
+  },
+  "residual_mean": 0.03749985992908478,
+  "residual_std": 3.510972261428833,
+  "residual_rmse": 3.5111801624298096,
+  "residual_lag1_autocorr": 0.9861288383501244,
+  "first_diff_energy_input": 0.9575315713882446,
+  "first_diff_energy_output": 0.6085700392723083,
+  "first_diff_energy_ratio_output_over_input": 0.6355613302546189,
+  "second_diff_energy_input": 0.3671627342700958,
+  "second_diff_energy_output": 0.07849423587322235,
+  "second_diff_energy_ratio_output_over_input": 0.21378595523662175,
+  "first_diff_energy_per_joint_input": {
+    "pelvis_tilt": 0.1541193574666977,
+    "hip_flexion_r": 0.6680063605308533,
+    "knee_angle_r": 1.051121711730957,
+    "ankle_angle_r": 1.3579424619674683,
+    "hip_flexion_l": 0.5472140312194824,
+    "knee_angle_l": 1.3464943170547485,
+    "ankle_angle_l": 1.5777982473373413
+  },
+  "first_diff_energy_per_joint_output": {
+    "pelvis_tilt": 0.03738005831837654,
+    "hip_flexion_r": 0.4222608804702759,
+    "knee_angle_r": 0.7517189979553223,
+    "ankle_angle_r": 0.5922432541847229,
+    "hip_flexion_l": 0.38148683309555054,
+    "knee_angle_l": 1.151849389076233,
+    "ankle_angle_l": 0.8883736729621887
+  },
+  "second_diff_energy_per_joint_input": {
+    "pelvis_tilt": 0.0453559011220932,
+    "hip_flexion_r": 0.23511642217636108,
+    "knee_angle_r": 0.38384225964546204,
+    "ankle_angle_r": 0.7638060450553894,
+    "hip_flexion_l": 0.07554276287555695,
+    "knee_angle_l": 0.1088544949889183,
+    "ankle_angle_l": 0.9575981497764587
+  },
+  "second_diff_energy_per_joint_output": {
+    "pelvis_tilt": 0.0143511313945055,
+    "hip_flexion_r": 0.060430485755205154,
+    "knee_angle_r": 0.08989851921796799,
+    "ankle_angle_r": 0.08156075328588486,
+    "hip_flexion_l": 0.03981992229819298,
+    "knee_angle_l": 0.06779524683952332,
+    "ankle_angle_l": 0.19181206822395325
+  }
+}

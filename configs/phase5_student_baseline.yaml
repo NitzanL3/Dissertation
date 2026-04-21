@@ -11,6 +11,13 @@ data:
     mode: zscore
     eps: 1e-8
 
+target_smoothing:
+  enabled: false
+  method: gaussian
+  sigma: 1.0
+  kernel_size: 7
+  padding: reflect
+
 cv:
   scheme: loso
   subject_column: subject_id

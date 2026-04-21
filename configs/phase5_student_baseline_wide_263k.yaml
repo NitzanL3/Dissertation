@@ -1,0 +1,70 @@
+data:
+  manifest_path: ./data/processed/phase2/manifests/windows_manifest.csv
+  label_map_path: ./data/processed/phase2/manifests/label_map.json
+  label_ignore_value: -1
+  use_labels: false
+  target_joints: ["pelvis_tilt", "hip_flexion_r", "knee_angle_r", "ankle_angle_r", "hip_flexion_l", "knee_angle_l", "ankle_angle_l"]
+  strict_target_check: true
+  allow_mismatched_checkpoint_targets: false
+  fold_normalization:
+    enabled: true
+    mode: zscore
+    eps: 1e-8
+
+target_smoothing:
+  enabled: false
+  method: gaussian
+  sigma: 1.0
+  kernel_size: 7
+  padding: reflect
+
+cv:
+  scheme: loso
+  subject_column: subject_id
+  seed: 42
+
+model:
+  arch: tcn_bilstm_light
+  tcn:
+    channels: [48, 48, 96]
+    kernel_size: 5
+    dropout: 0.2
+  bilstm:
+    hidden_size: 96
+    num_layers: 1
+    dropout: 0.1
+    bidirectional: true
+  heads:
+    regression: true
+    classification: false
+
+training:
+  batch_size: 128
+  max_epochs: 30
+  lr: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  grad_clip_norm: 1.0
+  device: auto
+  use_amp: true
+
+performance:
+  preload_fold_to_ram: true
+  preload_to_device: false
+  allow_amp_on_mps: false
+  num_workers_preload: 0
+  num_workers_stream: 2
+
+outputs:
+  output_dir: ./reports/phase5_wide_263k
+  results_dir: ./results/phase5_wide_263k
+  model_dir: ./models/student_baseline_wide_263k/loso
+  save_predictions: false
+  make_plots: true
+  n_plot_examples_total: 12
+
+debug:
+  max_folds: null
+  max_windows_per_subject: null
+  max_windows_per_fold: null
+  max_epochs: null

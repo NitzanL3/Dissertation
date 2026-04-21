@@ -1,0 +1,80 @@
+data:
+  manifest_path: ./data/processed/phase2/manifests/windows_manifest.csv
+  label_map_path: ./data/processed/phase2/manifests/label_map.json
+  target_joints: ["pelvis_tilt", "hip_flexion_r", "knee_angle_r", "ankle_angle_r", "hip_flexion_l", "knee_angle_l", "ankle_angle_l"]
+  allow_mismatched_checkpoint_targets: false
+  fold_normalization:
+    enabled: true
+    mode: zscore
+    eps: 1e-8
+    max_windows: null
+
+cv:
+  scheme: loso
+  subject_column: subject_id
+  seed: 42
+
+checkpoints:
+  baseline_student:
+    path_template: ./models/student_baseline/loso/{heldout_subject}/best.pt
+  distilled_student:
+    path_template: ./models/phase6_student_distilled/{run_name}/{heldout_subject}/best.pt
+    run_name: phase6_compact_kd_compact_250k_simple
+
+baseline_model:
+  tcn:
+    channels: [32, 32, 64]
+    kernel_size: 5
+    dropout: 0.2
+    conv_type: standard
+    bottleneck_ratio: null
+    conv_groups: null
+  bilstm:
+    hidden_size: 64
+    num_layers: 1
+    dropout: 0.1
+    bidirectional: true
+    rnn_type: bilstm
+  heads:
+    regression: true
+    classification: false
+
+distilled_model:
+  tcn:
+    channels: [64, 64, 128]
+    kernel_size: 5
+    dropout: 0.2
+    conv_type: standard
+    bottleneck_ratio: null
+    conv_groups: null
+  bilstm:
+    hidden_size: 64
+    num_layers: 1
+    dropout: 0.1
+    bidirectional: false
+    rnn_type: bigru
+  heads:
+    regression: true
+    classification: false
+
+explanation:
+  model_to_explain: baseline
+  n_folds: null
+  n_examples_per_fold: 5
+  batch_size: 8
+  device: auto
+  integrated_gradients:
+    steps: 16
+    baseline: zeros
+    mode: per_joint_scalar
+  occlusion:
+    enabled: true
+    time_segments: 5
+  permutation:
+    enabled: false
+
+outputs:
+  output_dir: ./reports/phase8
+  results_dir: ./results/phase8
+  heatmap_top_channels: 20
+  n_example_plots: 3

@@ -1,7 +1,6 @@
-"""Evaluation metrics for teacher model."""
+"""Evaluation metrics for teacher and student models."""
 from __future__ import annotations
 
-from typing import Dict, Tuple
 import numpy as np
 
 
@@ -11,6 +10,14 @@ def rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
 
 def rmse_per_joint(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
     return np.sqrt(np.mean((y_true - y_pred) ** 2, axis=(0, 1)))
+
+
+def mae(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    return float(np.mean(np.abs(y_true - y_pred)))
+
+
+def mae_per_joint(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
+    return np.mean(np.abs(y_true - y_pred), axis=(0, 1))
 
 
 def r2_score(y_true: np.ndarray, y_pred: np.ndarray) -> float:

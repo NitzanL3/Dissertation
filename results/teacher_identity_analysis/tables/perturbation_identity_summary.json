@@ -1,0 +1,20 @@
+{
+  "gaussian_noise_0p5deg": {
+    "identity_rmse_mean": 0.4998530712392595,
+    "teacher_rmse_mean": 2.7518319884936013,
+    "identity_mae_mean": 0.3988375696871016,
+    "teacher_mae_mean": 1.6337844795650907,
+    "teacher_minus_identity_rmse_mean": 2.251978917254342,
+    "teacher_beats_identity_on_folds": 0,
+    "n_folds": 18
+  },
+  "local_spikes_2deg": {
+    "identity_rmse_mean": 0.09251059136456913,
+    "teacher_rmse_mean": 2.7502068413628473,
+    "identity_mae_mean": 0.0042791049151370926,
+    "teacher_mae_mean": 1.6312645905547671,
+    "teacher_minus_identity_rmse_mean": 2.657696249998278,
+    "teacher_beats_identity_on_folds": 0,
+    "n_folds": 18
+  }
+}

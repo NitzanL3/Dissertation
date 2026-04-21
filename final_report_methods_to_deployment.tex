@@ -1,0 +1,414 @@
+% Evidence map for dissertation middle sections.
+% Dataset/preprocessing:
+% - reports/phase1/phase1_dataset_report.md
+% - reports/phase2/phase2_preprocessing_report.md
+% - data/processed/phase2/manifests/windows_manifest.csv
+% - data/processed/phase2/manifests/imu_selection.json
+% - configs/phase2.yaml
+% - scripts/phase2_preprocess.py
+% Model/KD/training:
+% - src/gaitkd/models/teacher.py
+% - src/gaitkd/models/student.py
+% - src/gaitkd/distillation.py
+% - configs/phase4_teacher.yaml
+% - configs/phase5_student_baseline.yaml
+% - configs/phase6_student_distilled.yaml
+% - scripts/phase4_train_teacher.py
+% - scripts/phase5_train_student_baseline.py
+% - scripts/phase6_train_student_distilled.py
+% Results:
+% - reports/phase4/phase4_teacher_report.md
+% - reports/phase5/phase5_student_baseline_report.md
+% - reports/phase6/phase6_compact_kd_compact_200k_simple/phase6_student_distilled_report.md
+% - reports/phase6/phase6_compact_kd_compact_250k_simple/phase6_student_distilled_report.md
+% - reports/phase6/phase6_450k_full_single_run/phase6_student_distilled_report.md
+% - reports/phase6/phase6_compact_kd_compact_550k_est/phase6_student_distilled_report.md
+% - outputs/four_model_rmse_comparison/overall_rmse_summary.csv
+% - outputs/four_model_rmse_comparison/per_subject_rmse_comparison.csv
+% Robustness/deployment:
+% - configs/phase7_eval_robustness.yaml
+% - configs/phase7_compact_models/*.yaml
+% - runs/2026-03-15/phase7_200k_bigru/phase7_report.md
+% - runs/2026-03-15/phase7_450k_bigru/phase7_report.md
+% - runs/2026-03-15/phase7_550k_bilstm/phase7_report.md
+% - runs/2026-02-21/phase7_evaluate_robustness_115140/phase7_report.md
+% - runs/2026-03-16/phase9_200k_bigru/phase9_report.md
+% - runs/2026-03-16/phase9_200k_bigru/tables/efficiency_summary.csv
+% - runs/2026-03-15/phase9_250k_gru/tables/efficiency_summary.csv
+% - runs/2026-03-15/phase9_450k_bigru_full/tables/efficiency_summary.csv
+% - runs/2026-03-07/phase9_efficiency_kd_compact_550k_est/tables/efficiency_summary.csv
+%
+% TODO: confirm the exact public dataset citation, release identifier, and licence before final submission.
+
+\section{Dataset and Preprocessing}
+\label{sec:dataset-preprocessing}
+
+\subsection{Dataset Overview}
+\label{subsec:dataset-overview}
+
+The repository implements lower-limb joint-angle estimation from wearable IMU measurements using a GAITEX-style dataset structure containing synchronized IMU files, OpenSim inverse-kinematics outputs, marker files, and timestamp label files. The phase 1 audit scanned 74 subject-trial folders across 21 top-level entries, but not all of these entries correspond to usable participants for the final learning pipeline. In particular, the audit index includes non-subject directories such as \texttt{augmented} and \texttt{processed}, while subject \texttt{hans} contains only the \texttt{RD} task and is therefore excluded by the final preprocessing configuration. The executable preprocessing pipeline ultimately retains 18 subjects, 54 trials, and 28{,}316 windows for model development.
+
+The final experimental subset is defined explicitly in the phase 2 configuration. Only the \texttt{NG}, \texttt{GWO}, and \texttt{RGS} tasks are permitted, while \texttt{RD} is excluded. The target regression outputs are seven sagittal-plane and pelvis angles: pelvis tilt, right and left hip flexion, right and left knee angle, and right and left ankle angle. The phase 2 report also records that all 54 retained angle files are marked \texttt{inDegrees=yes}, so the retained ground-truth trajectories are interpreted in degrees.
+
+\subsection{Data Modality and Representation}
+\label{subsec:data-modality}
+
+Although the raw repository contains multiple possible sensing modalities, the final dissertation pipeline uses quaternion IMU input only. This is enforced in \texttt{configs/phase2.yaml} by \texttt{imu\_modalities: ["quat"]} together with strict IMU file selection rules. The training configurations for phases 5--7 set \texttt{use\_labels: false}, so timestamp labels are preserved as metadata but are not used as a supervised objective in the final models. Likewise, the classification head is disabled throughout the main regression experiments.
+
+The processed manifest shows a fixed input shape of 200 samples by 36 IMU channels per window, and a fixed target shape of 200 samples by 7 joint trajectories. The phase 9 deployment benchmark confirms these shapes as \texttt{imu=(128,200,36)} and \texttt{angles=(128,200,7)} for a deterministic batch of 128 windows. The IMU selection manifest indicates that the 36 channels correspond to nine quaternion groups, each contributing four components. The exact sensor naming in the saved examples includes pelvis, sternum, bilateral upper legs, bilateral lower legs, bilateral feet, and one hand-mounted sensor. Because the repository does not contain a dedicated sensor-layout specification, the exact final placement scheme should be described in the dissertation with a short manual check against the original dataset documentation.
+
+\subsection{Subject, Trial, and Activity Selection}
+\label{subsec:subject-trial-selection}
+
+The preprocessing stage begins from the phase 1 dataset index and then filters trials by task token inferred from file paths and trial identifiers. The resulting final set contains three retained trials per included subject, corresponding to \texttt{NG}, \texttt{GWO}, and \texttt{RGS}. This leads to a balanced subject count but not a balanced window count across tasks: the processed manifest contains 7{,}852 \texttt{NG} windows, 7{,}298 \texttt{GWO} windows, and 13{,}166 \texttt{RGS} windows. The LOSO folds therefore preserve full subject hold-out, but the amount of task-specific evidence varies by activity.
+
+The repository also makes a clear distinction between implemented and non-implemented augmentation stages. Phase 3 is present only as an OpenSim augmentation scaffold and is described in project documentation as validation-only rather than a completed training stage. Consequently, the final technical pipeline reported here is based on phases 2, 4, 5, 6, 7, and 9; no synthetic augmentation is included in the evidence-backed final results.
+
+\subsection{Windowing and Segmentation}
+\label{subsec:windowing-segmentation}
+
+All retained trials are resampled to 100~Hz and segmented into fixed windows of 2.0~s with a 0.5~s hop. Given the retained sample rate, each window therefore contains 200 time steps and the stride is 50 samples. Incomplete windows shorter than 1.5~s are dropped, and any necessary padding uses edge-value padding. These choices are encoded directly in \texttt{configs/phase2.yaml} and implemented in the phase 2 preprocessing script through the \texttt{fixed\_windows} routine.
+
+This segmentation strategy has two important consequences for the later experiments. First, it creates substantial overlap between neighbouring windows, which increases the number of training samples without introducing test leakage because evaluation is still performed with LOSO at the subject level. Second, it establishes a deployment rhythm of two inference calls per second for a streaming system using a 2~s context window and 0.5~s stride. That deployment assumption is reused explicitly in the phase 9 feasibility analysis.
+
+\subsection{Preprocessing Pipeline}
+\label{subsec:preprocessing-pipeline}
+
+The implemented preprocessing sequence is conservative and fully script-driven. For each retained trial, the script selects one IMU file and one joint-angle file using substring-based inclusion rules, standardises the time column, aligns the two streams by their overlapping time interval, trims excess leading and trailing regions when offsets remain within configured tolerances, and then resamples both streams to 100~Hz by linear interpolation. Optional low-pass filtering exists in the codebase, but the final phase 2 configuration sets both IMU and angle low-pass cut-offs to \texttt{null}, so no frequency-domain filtering is applied in the retained dissertation pipeline.
+
+Joint selection is also explicit rather than heuristic. The script requires the seven target joints to be present and raises an error if they are missing when \texttt{strict\_target\_check} is enabled. This is methodologically useful because it avoids silent changes in target dimensionality across trials. Similarly, the phase 4 and phase 6 scripts reject manifests that already contain pre-normalised data when fold normalisation is enabled, ensuring that train-only fold statistics are computed at training time rather than being leaked from preprocessing.
+
+Window files are saved as compressed \texttt{.npz} payloads containing IMU data, angle trajectories, timestamps, optional label identifiers, subject and trial metadata, selected channel names, and alignment information. The manifest records one row per window with shape metadata and provenance fields. This produces a reproducible intermediate dataset that is independent of later model choices.
+
+\subsection{Train/Test and LOSO Protocol}
+\label{subsec:dataset-loso}
+
+The final evaluation protocol is leave-one-subject-out cross-validation. For each fold, all windows from one participant are held out for testing and all remaining participants are used for training and validation. This choice matches the dissertation aim of subject generalisation more closely than random window splits would, because it prevents the model from exploiting subject-specific motion signatures seen during training.
+
+Within this LOSO framework, the repository implements two different validation strategies. The teacher model uses a random 10\% window-level validation split drawn from the non-held-out pool after shuffling. By contrast, the phase 5 baseline and phase 6 distilled student reserve one entire non-held-out subject as the validation subject. The latter is stricter with respect to subject separation and better aligned with the deployment objective, but it does mean that the teacher training protocol is not fully symmetrical with the student protocol. This should be acknowledged as a limitation when comparing optimisation behaviour across phases.
+
+\subsection{Final Tensor Shapes}
+\label{subsec:final-shapes}
+
+The final processed tensors used by the main student pipeline are summarised in Table~\ref{tab:processed-data-summary}. These dimensions are directly supported by the phase 2 manifest and the phase 9 benchmark inputs.
+
+\begin{table}[t]
+\centering
+\caption{Processed dataset summary used by the final pipeline.}
+\label{tab:processed-data-summary}
+\begin{tabular}{lcc}
+\hline
+Item & Value & Evidence source \\
+\hline
+Subjects retained & 18 & phase 2 report / manifest \\
+Trials retained & 54 & manifest \\
+Tasks retained & NG, GWO, RGS & phase 2 config \\
+Total windows & 28{,}316 & phase 2 report / manifest \\
+Window length & 200 samples (2.0~s) & phase 2 config \\
+Hop length & 50 samples (0.5~s) & phase 2 config \\
+Input shape per window & $200 \times 36$ & manifest / phase 9 report \\
+Target shape per window & $200 \times 7$ & manifest / phase 9 report \\
+Sampling rate & 100~Hz & phase 2 config \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Model Architecture}
+\label{sec:model-architecture}
+
+\subsection{Problem Formulation}
+\label{subsec:problem-formulation}
+
+The implemented task is sequence-to-sequence regression. Given an IMU window $X \in \mathbb{R}^{T \times C}$, where $T=200$ and $C=36$, the student predicts a trajectory $\hat{Y} \in \mathbb{R}^{T \times J}$, where $J=7$ target joint angles. The teacher uses the same output space but a different input space: instead of IMU data, it receives the ground-truth angle trajectory itself and learns an angles-to-angles mapping. Repository documentation describes this teacher as a motion prior or denoising prior rather than as a deployable inference model, and the phase 7 report explicitly states that teacher results should be interpreted as context rather than as the same inference task.
+
+\subsection{Teacher Architecture}
+\label{subsec:teacher-architecture}
+
+The teacher is implemented in \texttt{src/gaitkd/models/teacher.py} as a temporal convolutional front-end followed by a bidirectional LSTM and a linear regression head. The default teacher configuration, used throughout phases 4, 6, and 7, employs three TCN blocks with channel progression $[64,64,128]$, kernel size 5, and dropout 0.2, followed by a single-layer BiLSTM with hidden size 128 and dropout 0.1. Because the LSTM is bidirectional, the regression head receives a feature width of 256 at each time step and maps it to the seven target joints.
+
+This architecture is relatively expressive for the dataset size and is consistent with the teacher's role as a high-capacity temporal smoother. The phase 9 efficiency benchmark reports 453{,}063 parameters for this model. However, that parameter budget is less important than its functional role, because the teacher is not used at deployment time.
+
+\subsection{Baseline Student Architecture}
+\label{subsec:baseline-student-architecture}
+
+The phase 5 baseline student follows the same broad design pattern but with reduced capacity and IMU input. The default baseline configuration uses TCN channels $[32,32,64]$ and a single-layer bidirectional LSTM with hidden size 64. In the code, the student implementation is slightly more general than the teacher: the recurrent block can be an LSTM or GRU, and the convolutional blocks can be standard, grouped, or depthwise separable. For the baseline run, however, the selected design remains a conventional TCN plus BiLSTM sequence regressor with standard convolutions.
+
+The phase 9 benchmark reports 119{,}559 trainable parameters for this baseline configuration. Relative to the teacher, the baseline therefore reduces parameter count by approximately 73.6\%, but this reduction comes with a substantial accuracy penalty in both the phase 5 LOSO report and the later degree-scale phase 7 evaluation.
+
+\subsection{Distilled Student Architectures}
+\label{subsec:distilled-student-architectures}
+
+Phase 6 introduces a family of distilled students that preserve the same overall TCN-plus-recurrent-template but vary width, recurrent unit type, and bidirectionality. The repository contains two distinct groups of distilled models. The first group consists of the main phase 6 tuning runs defined in \texttt{configs/phase6\_student\_distilled.yaml}, where the student capacity preset is varied across \texttt{baseline}, \texttt{medium}, and \texttt{large}. The second group consists of the compact models that were later compared for dissertation-ready reporting and deployment analysis.
+
+The final four-model comparison used in the repository is summarised in Table~\ref{tab:model-architectures}. Architecturally, the compact 200k model replaces the baseline BiLSTM with a bidirectional GRU and increases the temporal convolution width slightly. The 250k model uses a unidirectional GRU with a wider TCN front-end. The 450k and 550k models further increase the convolutional capacity while retaining either a BiGRU or BiLSTM recurrent core. These later compact-model configurations are evidenced directly in the phase 7 and phase 9 model-specific YAML files.
+
+\begin{table}[t]
+\centering
+\caption{Teacher and student architectures evidenced in the final repository.}
+\label{tab:model-architectures}
+\begin{tabular}{lcc}
+\hline
+Model & Main architecture & Parameters \\
+\hline
+Teacher & TCN $[64,64,128]$ + BiLSTM($h=128$) & 453{,}063 \\
+Baseline student & TCN $[32,32,64]$ + BiLSTM($h=64$) & 119{,}559 \\
+200k KD student & TCN $[48,64,64]$ + BiGRU($h=96$) & 191{,}975 \\
+250k KD student & TCN $[64,64,128]$ + GRU($h=64$) & 234{,}055 \\
+450k KD student & TCN $[64,128,128]$ + BiGRU($h=96$) & 450{,}887 \\
+550k KD student & TCN $[96,128,128]$ + BiLSTM($h=96$) & 546{,}183 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Architectural Rationale}
+\label{subsec:architectural-rationale}
+
+The architectural rationale visible in the repository is pragmatic rather than theoretical. All models combine local temporal feature extraction in the TCN front-end with longer-range sequence modelling in a recurrent layer. This is a sensible choice for gait kinematics, where short-range waveform structure and cycle-level temporal context are both informative. The student code also supports grouped and depthwise-separable convolutions, as well as parameter-budget search, indicating that the project explicitly treated deployment-oriented compactness as a first-class design constraint rather than an afterthought.
+
+At the same time, the repository evidence suggests that parameter count alone did not determine model choice. The 200k BiGRU is smaller than the 250k GRU but outperforms it on the final four-model clean comparison, implying that recurrent unit choice and width allocation matter at least as much as raw parameter budget. Conversely, the 550k BiLSTM slightly exceeds the teacher parameter count, which improves accuracy but weakens the original compression objective. This trade-off is important when interpreting the final dissertation results.
+
+\section{Knowledge Distillation Methodology}
+\label{sec:kd-methodology}
+
+\subsection{Teacher--Student Setup}
+\label{subsec:teacher-student-setup}
+
+The implemented distillation framework is unusual but clearly specified in the repository. During training, the teacher consumes the ground-truth angle sequence for a window and produces a teacher trajectory of the same dimensionality. The student consumes the corresponding IMU window and is trained to match both the ground-truth target and the teacher output. At inference time, the teacher is discarded and the student uses IMU input only. This design treats the teacher as a trajectory prior that encourages smoother or more structured predictions than direct supervised learning alone.
+
+The phase 6 documentation makes this intended interpretation explicit: the teacher is described as a motion prior available only during training, and teacher outputs can be either computed on the fly or cached in advance. In the final phase 6 configuration, cached teacher outputs are enabled, with per-fold checkpoint resolution and a cache key that depends on the teacher checkpoint hash, target joints, and normalisation specification.
+
+\subsection{Supervised and Distillation Losses}
+\label{subsec:kd-losses}
+
+The distillation loss is implemented in \texttt{src/gaitkd/distillation.py}. For student prediction $y_s$, ground truth $y$, and teacher output $y_t$, the total objective is
+\begin{equation}
+\mathcal{L} = (1-\alpha)\,\mathcal{L}_{\text{hard}}(y_s,y) + \alpha\,\mathcal{L}_{\text{soft}}(y_s,y_t)\,T^2 + \beta\,\mathcal{L}_{\text{smooth}}(\Delta y_s,\Delta y_t),
+\end{equation}
+where both the hard and soft losses are mean squared error terms, $T$ is a temperature-like scaling factor for the soft regression term, and the optional smoothness term matches first-order temporal differences between student and teacher predictions. In the code, $\Delta y$ is implemented as the frame-to-frame finite difference along the time axis.
+
+This formulation is conservative and transparent. It does not attempt feature-level, attention-level, or multi-stage self-distillation. Instead, it remains within a sequence-regression setting that can be explained and ablated straightforwardly. The smoothness term is optional and only contributes when $\beta>0$.
+
+\subsection{Combined Objective and Hyperparameter Choices}
+\label{subsec:kd-hyperparameters}
+
+The default phase 6 configuration uses $\alpha=0.6$, $T=1.0$, and $\beta=0.1$, with \texttt{distill\_mode=mse\_scaled}. The built-in tuning grid also includes \mbox{$\alpha \in \{0.3,0.6,0.7\}$}, \mbox{$T \in \{0.5,1.0,2.0\}$}, and \mbox{$\beta \in \{0.0,0.1,0.2\}$}, together with capacity sweeps over baseline, medium, and large student settings. The best-performing final large-run artifacts recorded in the repository, such as the 450k run, retained the default \mbox{$\alpha=0.6$}, \mbox{$T=1.0$}, and \mbox{$\beta=0.1$}. The phase 6 run summary for the 450k model reports these values directly.
+
+Although the configuration supports an imitation-first two-stage schedule and non-constant alpha schedules, the default phase 6 run used for the main distilled models keeps scheduling disabled. This means that, in the executed main pipeline, distillation is a single-stage joint optimisation problem rather than a staged warm-start procedure.
+
+\subsection{Training Procedure}
+\label{subsec:kd-training-procedure}
+
+For each LOSO fold, the script loads the teacher checkpoint corresponding to the current held-out subject, verifies that the checkpoint target-joint ordering matches the configured target list, computes fold-normalisation statistics from the training data only, and preloads train, validation, and test tensors into memory. If caching is enabled, the teacher outputs for the full training set are precomputed once and stored under \texttt{data/processed/phase6/teacher\_cache}. Student optimisation then proceeds with Adam, mixed precision where supported, gradient clipping, early stopping on validation RMSE, and checkpointing of the best student state.
+
+An important implementation detail is that the phase 6 script enforces several reproducibility and integrity checks. It rejects pre-normalised manifests when fold normalisation is requested, verifies held-out-subject exclusion explicitly, and stores metadata about target-joint ordering alongside each checkpoint. These checks strengthen the credibility of the final KD results and reduce the risk of silent evaluation mismatch.
+
+\subsection{Compact Presets and Parameter Targets}
+\label{subsec:compact-presets}
+
+Parameter-budget management is implemented explicitly rather than handled manually. The phase 6 script can search over recurrent hidden size, bidirectionality, bottlenecking, depthwise-separable convolutions, and TCN channel widths until a preset satisfies a requested parameter budget. In practice, the dissertation-final compact models appear to have been fixed once they produced complete phase 6, phase 7, and phase 9 evidence, after which those exact architectures were benchmarked and compared downstream.
+
+This is a strength of the repository because it ties the deployment discussion to concrete saved checkpoints. However, it also means that not every model in the final four-model comparison is compressed relative to the teacher. In particular, the 450k student is essentially parameter-matched to the teacher, while the 550k student exceeds the teacher parameter count by 20.6\% according to the phase 6 report. Compression and distillation therefore overlap in this project, but they should not be treated as identical aims.
+
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+\subsection{Software and Hardware Context}
+\label{subsec:software-hardware}
+
+The repository is organised as a phase-based experimental pipeline with YAML configurations, run snapshots, per-run metrics files, and copied reports. The phase 9 deployment report records the benchmark environment used for the final efficiency experiments as macOS arm64, Python 3.11.5, PyTorch 2.8.0, and CPU-only inference for the reported latency tables. Training hardware is not summarised in one central dissertation-ready file, although the scripts support automatic device selection and optional mixed precision. Consequently, the dissertation can state the benchmark hardware precisely for phase 9, but training hardware should either be described more generally or supplemented manually from local notes.
+
+\subsection{Configuration Strategy and Reproducibility}
+\label{subsec:config-reproducibility}
+
+Each phase is driven by a dedicated YAML configuration, and executed runs are stored under date-stamped directories containing command traces, config snapshots, git commit hashes, logs, metrics, plots, and tables. This structure is well suited to dissertation reporting because it distinguishes fixed evidence from design intentions. For the final write-up, the most reliable results are those tied to complete dated run folders and copied summary reports, especially the phase 7 and phase 9 runs from March~2026 and the combined four-model comparison tables in \texttt{outputs/four\_model\_rmse\_comparison}.
+
+The repository also preserves model-specific configurations for the final compact comparisons. This is particularly useful for the 200k, 450k, and 550k models, whose later robustness and efficiency evaluations are encoded in explicit phase 7 and phase 9 configuration files rather than only in generic phase 6 sweep settings.
+
+\subsection{Training and Validation Protocol}
+\label{subsec:training-validation}
+
+All primary student experiments use LOSO at the outer evaluation level. Within each fold, the baseline and distilled students use one entire non-held-out subject as the validation set, while the held-out subject forms the test set. Fold normalisation is enabled and computed from training data only. Early stopping is based on validation RMSE, and the best checkpoint per held-out subject is saved to the relevant model directory. Batch size is 128 across phases 4--7, with learning rate 0.001, weight decay $10^{-4}$, and gradient clipping at norm 1.0 in the main configurations.
+
+The teacher uses the same outer LOSO splits but a different inner validation procedure: a random 10\% window-level validation split from the non-held-out pool. This is reproducible, but it is not subject-level validation. The dissertation should therefore avoid implying that the teacher and student were trained under perfectly identical inner-loop conditions.
+
+\subsection{Baseline and KD Comparisons}
+\label{subsec:baseline-kd-comparisons}
+
+The baseline comparison is defined cleanly in the repository: the phase 5 student is an IMU-only model trained with direct supervision, and the phase 6 student adds the KD loss described above. Later compact-model comparisons then extend this baseline-vs-KD framing to multiple student capacities. Teacher checkpoints are always fold-specific and exclude the held-out subject, which prevents leakage from the test participant into the distillation target.
+
+The repository further implements explicit fold-level success checks in phase 6: whether the distilled RMSE is within 15\% of teacher RMSE, whether it improves on the baseline by at least a configurable epsilon, and whether the student remains within 60\% of teacher parameter count. These checks are useful diagnostics, but they should be presented as engineering criteria used during experimentation rather than as formal statistical hypotheses.
+
+\subsection{Metrics and Statistical Testing}
+\label{subsec:metrics-stats}
+
+Three groups of evaluation metrics are evidenced in the repository. First, phases 4--6 report RMSE and $R^2$ aggregated across LOSO folds. Second, phase 7 adds MAE, per-joint RMSE, per-joint $R^2$, percentile error summaries, range-of-motion error, and peak-error summaries after de-normalising predictions back to degree units. Third, phase 9 reports parameter counts, approximate model size in FP32 and INT8, checkpoint file size, per-window latency, throughput, and derived inference cost per second of incoming data.
+
+Formal hypothesis testing appears only in phase 7. There, KD-versus-baseline RMSE differences across the 18 LOSO folds are analysed with a Wilcoxon signed-rank test and a bootstrap confidence interval for the mean paired difference. This is the strongest statistical evidence in the repository for claiming that KD improves over the direct IMU baseline under the chosen evaluation protocol.
+
+\section{Results and Evaluation}
+\label{sec:results-evaluation}
+
+\subsection{Teacher and Baseline Results}
+\label{subsec:teacher-baseline-results}
+
+The teacher achieves mean LOSO RMSE 0.1595 and mean $R^2$ 0.9720 across the 18 folds, confirming that the angles-to-angles task allows the teacher to learn a highly structured and accurate temporal representation of the target space. This performance should not be interpreted as a deployable benchmark because the teacher has privileged input.
+
+For the IMU-only task, two direct-supervision baselines are relevant. The lightweight baseline records mean LOSO RMSE 0.4893 and mean $R^2$ 0.7354 in the normalised development comparison, establishing the main low-capacity reference point. The wide baseline improves substantially on this, reducing mean LOSO RMSE to 0.4427 and increasing mean $R^2$ to 0.7714 in the corresponding normalised evaluation. This confirms that a stronger direct-supervision IMU model can recover a meaningful proportion of the gap through capacity alone.
+
+\subsection{Distilled Student Performance}
+\label{subsec:distilled-student-results}
+
+Knowledge distillation improves over the direct baseline in every distilled student variant retained in the final comparison. In the four-model phase 6 summary, the 200k BiGRU attains mean RMSE 0.4131, the 250k GRU 0.4061, the 450k BiGRU 0.3942, and the 550k BiLSTM 0.3910. Relative to the baseline RMSE of 0.4893, these correspond to approximate reductions of 15.6\%, 17.0\%, 19.4\%, and 20.1\%, respectively. The gains are therefore substantial, but the remaining gap to the teacher remains large, which is consistent with the teacher's access to privileged angle input during training.
+
+The compact comparison also reveals that increased capacity is helpful but not the only driver of performance. The 200k BiGRU outperforms the larger 250k unidirectional GRU, suggesting that bidirectional recurrence and width allocation matter materially. At the upper end, the 450k and 550k models are effectively tied in mean phase 6 RMSE, with the 550k model slightly best on clean accuracy and the 450k model slightly best on mean $R^2$.
+
+\begin{table}[t]
+\centering
+\caption{Main performance summary from repository phase 4--6 artifacts. Teacher results are included as context rather than as a deployable IMU benchmark.}
+\label{tab:main-results}
+\begin{tabular}{lccc}
+\hline
+Model & Mean RMSE & Mean $R^2$ & Notes \\
+\hline
+Teacher (phase 4) & 0.1595 & 0.9720 & angles$\rightarrow$angles \\
+Baseline student (phase 5) & 0.4893 & 0.7354 & IMU only \\
+200k KD student & 0.4131 & 0.7902 & IMU only \\
+250k KD student & 0.4061 & 0.7787 & IMU only \\
+450k KD student & 0.3942 & 0.8072 & IMU only \\
+550k KD student & 0.3910 & 0.8054 & IMU only \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Degree-Scale LOSO Evaluation}
+\label{subsec:degree-scale-evaluation}
+
+Because the phase 4--6 summaries do not put the teacher and students on a common deployed-task footing, the later clean degree-scale evaluation is the better source for reporting physically interpretable performance.
+
+\begin{table}[h!]
+\centering
+\caption{Clean degree-scale LOSO performance summary for IMU-only models.}
+\label{tab:degree-scale-results}
+\begin{tabular}{lccc}
+\toprule
+Model & Mean RMSE (deg) & Mean MAE (deg) & Mean $R^2$ \\
+\midrule
+Baseline student (lightweight) & 8.8498 & 5.3599 & 0.7750 \\
+Baseline student (wide) & 7.6102 & 4.2724 & 0.8204 \\
+200k KD student & 7.2417 & 4.1416 & 0.8319 \\
+250k KD student & 7.3068 & 4.0648 & 0.8222 \\
+450k KD student & 7.0973 & 3.9371 & 0.8385 \\
+550k KD student & 7.1112 & 3.9371 & 0.8348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under this evaluation, the lightweight baseline records RMSE $8.8498 \pm 5.9699$ degrees, $R^2 = 0.7750 \pm 0.2613$, and MAE $5.3599 \pm 2.2720$. The wide baseline improves substantially on this, reaching RMSE $7.6102 \pm 5.9517$ degrees, MAE $4.2724 \pm 1.9561$, and $R^2 = 0.8204 \pm 0.2550$.
+
+All retained KD students nevertheless remain ahead of the wide baseline on the main clean degree-scale comparison. The 250k model records RMSE $7.3068 \pm 6.2605$ degrees, the 200k model $7.2417 \pm 6.0259$, the 550k model $7.1112 \pm 6.1827$, and the 450k model $7.0973 \pm 5.8529$.
+
+These degree-scale results support two dissertation-level conclusions. First, widening the direct-supervision IMU baseline is useful and materially narrows the gap to KD. Second, that stronger direct-supervision baseline still does not match any retained KD student. The KD improvement is therefore not just an artefact of comparing against a low-capacity baseline, and it remains visible when error is expressed in the physical units most relevant to gait analysis.
+
+\subsection{Paired Comparison Against the Baseline}
+\label{subsec:paired-comparison}
+
+The phase 7 paired statistics provide stronger evidence than simple mean comparisons. For the compact 200k BiGRU, KD beats the baseline in 15 of 18 folds, with mean paired RMSE difference $-1.6082$ degrees, 95\% bootstrap confidence interval $[-2.3112,-0.9380]$, and Wilcoxon $p=0.000328$. The 450k BiGRU improves on the baseline in 16 of 18 folds with mean difference $-1.7525$ degrees and Wilcoxon $p=0.001289$. The 550k BiLSTM improves on the baseline in all 18 folds with mean difference $-1.7386$ degrees and Wilcoxon $p=0.000008$. All of these results are consistent with a genuine benefit from distillation rather than a small numerical fluctuation.
+
+\subsection{Trade-off Interpretation}
+\label{subsec:tradeoff-interpretation}
+
+Taken together, the repository results support a clear trade-off story. If the dissertation emphasises maximum clean LOSO accuracy, the 550k BiLSTM is the best evidenced student, with the 450k BiGRU effectively tied. If the emphasis is compactness while preserving much of the KD benefit, the 200k BiGRU is the stronger compact choice than the 250k GRU. The 250k model remains useful mainly because it performs very well in the phase 9 latency benchmark, not because it is the strongest all-round student.
+
+\begin{figure}[t]
+\centering
+% TODO: insert combined four-model RMSE figure, e.g. outputs/four_model_rmse_comparison/plots/phase6_four_model_overall_rmse.png
+\fbox{\parbox[c][4.2cm][c]{0.92\linewidth}{\centering TODO: add overall four-model RMSE comparison figure.}}
+\caption{Suggested summary figure for the main model comparison.}
+\label{fig:four-model-rmse}
+\end{figure}
+
+\section{Robustness Analysis}
+\label{sec:robustness}
+
+\subsection{Perturbation Design}
+\label{subsec:robustness-perturbations}
+
+Robustness evaluation is implemented explicitly in phase 7 and is not merely discussed qualitatively. The configured perturbations include quaternion rotation jitter, quaternion session bias, quaternion random-walk drift, quaternion quantisation, Gaussian component noise with optional quaternion renormalisation, additive bias, additive drift, axis rotation, and channel dropout with linear filling. The configuration also states that perturbations are applied before fold normalisation, which is an important detail because it means the noise is injected into processed window tensors rather than into raw sensor-fusion pipelines upstream of preprocessing.
+
+The repository therefore evaluates robustness at the level of saved quaternion inputs, not at the level of raw accelerometer, gyroscope, or orientation-estimation algorithms. This should be stated explicitly in the dissertation to avoid overstating the scope of the perturbation study.
+
+\subsection{Evaluation Procedure}
+\label{subsec:robustness-procedure}
+
+For each LOSO fold, the script loads the held-out subject's test windows, computes fold-normalisation statistics from the training subjects only, evaluates the clean baseline and KD models, and then reevaluates both models after applying each configured perturbation family across a set of severity levels. Predictions are de-normalised back to degree units before metrics are computed. The teacher is optionally evaluated on the clean set for context, but robustness perturbations are applied only to the baseline and KD IMU-input models.
+
+This procedure is methodologically sound in two respects. First, it preserves the LOSO separation during robustness evaluation. Second, it performs perturbation after phase 2 preprocessing and before fold normalisation, which is consistent with testing the deployed model's sensitivity to input corruption in the processed feature space.
+
+\subsection{Main Findings}
+\label{subsec:robustness-findings}
+
+Under clean phase 7 evaluation, all distilled students outperform the baseline. Under moderate non-quaternion perturbations such as axis rotation, bias, drift, and dropout, the KD models continue to retain an advantage. For example, the 200k BiGRU rises from 7.2417 degrees RMSE on clean input to 8.7522 degrees under a 10-degree axis-rotation perturbation, while the baseline rises from 8.8498 to 10.1090 degrees. Similar patterns are visible for the 450k and 550k models, and the four-model comparison report identifies the 450k BiGRU as the strongest overall robustness model, with the 550k BiLSTM close behind.
+
+The most severe degradations occur in the quaternion-specific perturbation families, especially quaternion session bias and quaternion random-walk drift. For the 200k model, quaternion session bias at 10 degrees increases mean RMSE to 22.3676 degrees; similar worst-case values are reported for the 250k, 450k, and 550k models. This indicates that the learned predictors are far more sensitive to sustained orientation corruption than to small axis misalignment or dropout interpolation.
+
+\subsection{Interpretation and Limitations}
+\label{subsec:robustness-interpretation}
+
+The robustness results support a nuanced interpretation. Distillation improves clean performance and usually preserves that advantage under mild to moderate perturbation. However, none of the models are robust to large systematic quaternion corruption. This is not surprising, because the entire student pipeline relies on quaternion trajectories as its only sensor representation. Once the orientation signal is perturbed consistently over time, the model has little redundant information available.
+
+One caution is necessary when interpreting the quaternion-only perturbation families. The repository's later comparison report notes that \texttt{gaussian\_noise} and \texttt{quat\_quantization} rows should be interpreted within family rather than as direct clean-to-perturbed comparisons, because their zero-level rows do not numerically match the clean phase 7 summary. The dissertation should therefore emphasise robust qualitative conclusions, such as the relative severity of quaternion bias versus axis rotation, rather than claiming a single unified perturbation ranking from all families without qualification.
+
+\begin{figure}[t]
+\centering
+% TODO: insert robustness curve figure from a phase 7 run, e.g. runs/2026-03-15/phase7_200k_bigru/plots
+\fbox{\parbox[c][4.2cm][c]{0.92\linewidth}{\centering TODO: add robustness curves for baseline and KD models.}}
+\caption{Suggested robustness summary showing clean performance and degradation under selected perturbations.}
+\label{fig:robustness-curves}
+\end{figure}
+
+\section{Efficiency and Deployment Feasibility}
+\label{sec:efficiency-deployment}
+
+\subsection{Parameter Count and Model Footprint}
+\label{subsec:efficiency-footprint}
+
+Phase 9 provides the most direct deployment evidence in the repository. Using representative checkpoints for held-out subject \texttt{austra}, the benchmark reports 119{,}559 parameters for the baseline student, 191{,}975 for the 200k BiGRU, 234{,}055 for the 250k GRU, 450{,}887 for the 450k BiGRU, and 546{,}183 for the 550k BiLSTM. Estimated FP32 model sizes range from approximately 0.46~MB for the baseline to 2.08~MB for the 550k student, while actual checkpoint sizes range from approximately 0.46~MB to 2.09~MB.
+
+These footprints are small in absolute terms. Even the largest student remains within a few megabytes on disk, which is encouraging for edge deployment. The 200k BiGRU is particularly attractive if memory budget matters, because it preserves much of the distilled accuracy gain while keeping the checkpoint below 0.74~MB.
+
+\subsection{Latency and Throughput}
+\label{subsec:efficiency-latency}
+
+All reported deployment measurements were obtained on CPU in a macOS arm64 environment. For batch size 1, the 200k BiGRU records median latency 4.227~ms per window, the 250k GRU 2.619~ms, the 450k BiGRU 5.663~ms, and the 550k BiLSTM 4.883~ms. The corresponding throughputs are 236.59, 381.81, 176.57, and 204.81 windows per second, respectively.
+
+Two observations follow. First, all student models are easily fast enough for the target streaming regime used in this dissertation. Second, latency does not scale monotonically with parameter count. The 250k GRU is the fastest model despite not being the smallest, and the 550k BiLSTM is faster than the 450k BiGRU in the recorded CPU batch-1 benchmark. Deployment efficiency therefore depends on architecture as well as raw size.
+
+\begin{table}[t]
+\centering
+\caption{Deployment-oriented phase 9 benchmark summary for the final student models (CPU, batch size 1).}
+\label{tab:deployment-summary}
+\begin{tabular}{lcccc}
+\hline
+Model & Params & Checkpoint size (MB) & Latency (ms/window) & Throughput (win/s) \\
+\hline
+200k BiGRU & 191{,}975 & 0.738 & 4.227 & 236.59 \\
+250k GRU & 234{,}055 & 0.898 & 2.619 & 381.81 \\
+450k BiGRU & 450{,}887 & 1.726 & 5.663 & 176.57 \\
+550k BiLSTM & 546{,}183 & 2.089 & 4.883 & 204.81 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Real-Time Feasibility at 100~Hz}
+\label{subsec:realtime-feasibility}
+
+The repository explicitly computes real-time feasibility for a 100~Hz stream, 2~s windows, and 0.5~s stride. Because the stride is 50 samples at 100~Hz, the system must perform two inference calls per second of incoming data. Under this assumption, the measured median per-window latency can be converted into the time budget consumed per second of live data. For the 200k BiGRU, this is $2 \times 4.227 \approx 8.453$~ms per second of incoming data. The corresponding repository-derived values are 5.238~ms/s for the 250k GRU, 11.327~ms/s for the 450k BiGRU, and 9.765~ms/s for the 550k BiLSTM.
+
+These numbers imply a very large margin relative to a one-second compute budget, even before any lower-level optimisation such as quantisation or operator fusion. The phase 9 report therefore concludes, reasonably, that real-time CPU deployment is feasible for all tested student models under the target streaming regime.
+
+\subsection{Deployment Feasibility Statement}
+\label{subsec:deployment-statement}
+
+From a dissertation perspective, the most defensible deployment claim is not that the models are ready for immediate embedded deployment on any platform, but that the repository demonstrates clear technical feasibility for low-resource inference. The evidence supports this claim because all tested students have sub-6~ms batch-1 CPU latency, sub-2.1~MB checkpoint size, and substantial headroom under the assumed 100~Hz, 2~s-window, 0.5~s-stride operating point.
+
+The main remaining caveat is that phase 9 evaluates one representative held-out subject and one CPU platform rather than a wider hardware sweep. The dissertation should therefore frame the deployment result as a strong feasibility study rather than as a complete systems validation across devices.

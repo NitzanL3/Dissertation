@@ -1,0 +1,6 @@
+label,rmse_mean_deg,rmse_sd_deg,n_folds,source_file,source_row_model,error_bar_type
+Baseline IMU,8.849847687615288,5.969852087715788,18,runs/2026-03-15/phase7_200k_bigru/tables/clean_summary.csv,baseline,SD across LOSO folds
+200k BiGRU,7.241653111245897,6.025878959547393,18,runs/2026-03-15/phase7_200k_bigru/tables/clean_summary.csv,kd,SD across LOSO folds
+250k GRU,7.306754377153185,6.260548980615163,18,runs/2026-02-21/phase7_evaluate_robustness_115140/tables/clean_summary.csv,kd,SD across LOSO folds
+450k BiGRU,7.097315536604987,5.852853459421767,18,runs/2026-03-15/phase7_450k_bigru/tables/clean_summary.csv,kd,SD across LOSO folds
+550k BiLSTM,7.111225419574314,6.182678680966359,18,runs/2026-03-15/phase7_550k_bilstm/tables/clean_summary.csv,kd,SD across LOSO folds

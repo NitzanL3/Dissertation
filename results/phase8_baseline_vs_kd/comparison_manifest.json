@@ -1,0 +1,17 @@
+{
+  "baseline_run": "/Users/nitzanlahav/Desktop/Dis/runs/2026-04-05/phase8_baseline_lightweight",
+  "comparison_runs": {
+    "200k_kd": "/Users/nitzanlahav/Desktop/Dis/runs/2026-03-16/phase8_200k_bigru",
+    "250k_kd": "/Users/nitzanlahav/Desktop/Dis/runs/2026-02-21/phase8_interpretability_153009",
+    "450k_kd": "/Users/nitzanlahav/Desktop/Dis/runs/2026-03-15/phase8_450k_bigru",
+    "550k_kd": "/Users/nitzanlahav/Desktop/Dis/runs/2026-03-15/phase8_550k_bilstm"
+  },
+  "outputs": [
+    "global_comparison_summary.csv",
+    "joint_comparison_summary.csv",
+    "channel_similarity_vs_baseline.csv",
+    "temporal_similarity_vs_baseline.csv",
+    "temporal_importance_curves.csv",
+    "temporal_occlusion_curves.csv"
+  ]
+}

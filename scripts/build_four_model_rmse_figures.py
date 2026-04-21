@@ -13,6 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_ROOT = PROJECT_ROOT / "outputs" / "four_model_rmse_comparison"
 PLOTS_DIR = OUTPUT_ROOT / "plots"
 BASELINE_PARAMS = 119559
+WIDE_BASELINE_PARAMS = 263047
 
 STUDENT_MODEL_SPECS = [
     {
@@ -49,6 +50,13 @@ ALL_MODEL_SPECS = [
     },
     *STUDENT_MODEL_SPECS,
 ]
+
+OPTIONAL_WIDE_BASELINE_SPEC = {
+    "label": "Wide Baseline IMU",
+    "color": "#264653",
+    "phase6_csv": PROJECT_ROOT / "results" / "phase5_wide_263k" / "per_subject_metrics.csv",
+    "params": WIDE_BASELINE_PARAMS,
+}
 
 
 def ensure_dirs() -> None:
@@ -175,12 +183,41 @@ def plot_overall_rmse_with_baseline(summary: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def plot_overall_rmse_with_two_baselines(summary: pd.DataFrame, specs: list[dict[str, object]]) -> None:
+    x = np.arange(len(summary))
+    fig, ax = plt.subplots(figsize=(10.5, 5.25))
+    ax.bar(
+        x,
+        summary["rmse_mean"],
+        yerr=summary["rmse_std"],
+        color=[spec["color"] for spec in specs],
+        capsize=5,
+    )
+    ax.set_xticks(x)
+    ax.set_xticklabels(summary["model"], rotation=20, ha="right")
+    ax.set_ylabel("RMSE")
+    ax.set_title("Clean LOSO overall RMSE: two IMU baselines vs four KD students")
+    for idx, value in enumerate(summary["rmse_mean"]):
+        ax.text(idx, value + summary["rmse_std"].iloc[idx] + 0.01, f"{value:.3f}", ha="center", va="bottom", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(PLOTS_DIR / "phase6_six_model_overall_rmse.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     ensure_dirs()
     student_merged = build_merged_table(STUDENT_MODEL_SPECS)
     student_summary = build_summary_table(student_merged, STUDENT_MODEL_SPECS)
     all_merged = build_merged_table(ALL_MODEL_SPECS)
     all_summary = build_summary_table(all_merged, ALL_MODEL_SPECS)
+    all_specs = list(ALL_MODEL_SPECS)
+
+    if Path(OPTIONAL_WIDE_BASELINE_SPEC["phase6_csv"]).exists():
+        all_specs = [ALL_MODEL_SPECS[0], OPTIONAL_WIDE_BASELINE_SPEC, *STUDENT_MODEL_SPECS]
+        all_with_wide_merged = build_merged_table(all_specs)
+        all_with_wide_summary = build_summary_table(all_with_wide_merged, all_specs)
+        all_with_wide_summary.to_csv(OUTPUT_ROOT / "overall_rmse_summary_with_two_baselines.csv", index=False)
+        plot_overall_rmse_with_two_baselines(all_with_wide_summary, all_specs)
 
     student_merged.to_csv(OUTPUT_ROOT / "per_subject_rmse_comparison.csv", index=False)
     student_summary.to_csv(OUTPUT_ROOT / "overall_rmse_summary.csv", index=False)

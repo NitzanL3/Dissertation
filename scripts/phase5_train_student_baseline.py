@@ -29,7 +29,7 @@ if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
 from gaitkd.models.student import StudentModel, TCNConfig, BiLSTMConfig, count_parameters
-from gaitkd.eval import rmse, rmse_per_joint, r2_score
+from gaitkd.eval import mae, mae_per_joint, rmse, rmse_per_joint, r2_score
 from gaitkd.run_tracking import (
     build_run_context,
     resolve_repo_root,
@@ -40,6 +40,7 @@ from gaitkd.run_tracking import (
     write_git_commit,
     write_metrics_json,
 )
+from gaitkd.target_smoothing import smooth_targets
 
 
 DEFAULT_CONFIG = "./configs/phase5_student_baseline.yaml"
@@ -161,7 +162,12 @@ def train_one_epoch(model: nn.Module, loader: DataLoader, optimizer: torch.optim
     return total / max(count, 1)
 
 
-def evaluate_regression(model: nn.Module, loader: DataLoader, device: torch.device, amp_enabled: bool) -> Tuple[float, float, np.ndarray, np.ndarray, np.ndarray]:
+def evaluate_regression(
+    model: nn.Module,
+    loader: DataLoader,
+    device: torch.device,
+    amp_enabled: bool,
+) -> Tuple[float, float, float, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     model.eval()
     preds = []
     trues = []
@@ -178,10 +184,19 @@ def evaluate_regression(model: nn.Module, loader: DataLoader, device: torch.devi
             preds.append(y_pred.cpu().numpy())
             trues.append(y.cpu().numpy())
     if not preds:
-        return 0.0, 0.0, np.array([]), np.array([]), np.array([])
+        empty = np.array([])
+        return 0.0, 0.0, 0.0, empty, empty, empty, empty
     y_pred = np.concatenate(preds, axis=0)
     y_true = np.concatenate(trues, axis=0)
-    return rmse(y_true, y_pred), r2_score(y_true, y_pred), rmse_per_joint(y_true, y_pred), y_true, y_pred
+    return (
+        rmse(y_true, y_pred),
+        mae(y_true, y_pred),
+        r2_score(y_true, y_pred),
+        rmse_per_joint(y_true, y_pred),
+        mae_per_joint(y_true, y_pred),
+        y_true,
+        y_pred,
+    )
 
 
 def _compute_zscore_stats(x: torch.Tensor, eps: float) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -194,6 +209,14 @@ def _compute_zscore_stats(x: torch.Tensor, eps: float) -> Tuple[torch.Tensor, to
 
 def _apply_zscore(x: torch.Tensor, mean: torch.Tensor, std: torch.Tensor) -> torch.Tensor:
     return (x - mean) / std
+
+
+def _denormalize(y: np.ndarray, mean: torch.Tensor | None, std: torch.Tensor | None) -> np.ndarray:
+    if mean is None or std is None:
+        return y
+    mean_np = mean.detach().cpu().numpy()
+    std_np = std.detach().cpu().numpy()
+    return y * std_np + mean_np
 
 
 def plot_rmse_per_fold(out_dir: str, rows: List[Dict[str, Any]], plot_subdir: str = "figures") -> str:
@@ -400,6 +423,8 @@ def main() -> int:
 
     fold_norm_cfg = config.get("data", {}).get("fold_normalization", {}) or {}
     fold_norm_enabled = bool(fold_norm_cfg.get("enabled", False))
+    smoothing_cfg = config.get("target_smoothing", {}) or {}
+    smoothing_enabled = bool(smoothing_cfg.get("enabled", False))
     if fold_norm_enabled and "normalised" in df.columns:
         non_none = df["normalised"].astype(str).str.lower().ne("none").any()
         if non_none:
@@ -418,6 +443,14 @@ def main() -> int:
     logging.info("Using device: %s", device)
     logging.info("AMP enabled: %s", amp_enabled)
     logging.info("Target joints (ordered): %s", target_joints)
+    if smoothing_enabled:
+        logging.info(
+            "Target smoothing enabled: method=%s sigma=%s kernel_size=%s padding=%s",
+            smoothing_cfg.get("method", "gaussian"),
+            smoothing_cfg.get("sigma", 1.0),
+            smoothing_cfg.get("kernel_size", "auto"),
+            smoothing_cfg.get("padding", "reflect"),
+        )
 
     random.seed(config["cv"]["seed"])
     np.random.seed(config["cv"]["seed"])
@@ -468,6 +501,11 @@ def main() -> int:
                     Y_val = torch.tensor(Y_val)
                     X_test = torch.tensor(X_test)
                     Y_test = torch.tensor(Y_test)
+                Y_train_eval = Y_train.clone()
+                Y_val_eval = Y_val.clone()
+                Y_test_eval = Y_test.clone()
+                ang_mean = None
+                ang_std = None
                 if fold_norm_enabled:
                     eps = float(fold_norm_cfg.get("eps", 1e-8))
                     imu_mean, imu_std = _compute_zscore_stats(X_train, eps)
@@ -475,12 +513,17 @@ def main() -> int:
                     X_train = _apply_zscore(X_train, imu_mean, imu_std)
                     X_val = _apply_zscore(X_val, imu_mean, imu_std)
                     X_test = _apply_zscore(X_test, imu_mean, imu_std)
-                    Y_train = _apply_zscore(Y_train, ang_mean, ang_std)
-                    Y_val = _apply_zscore(Y_val, ang_mean, ang_std)
-                    Y_test = _apply_zscore(Y_test, ang_mean, ang_std)
+                    Y_train_eval = _apply_zscore(Y_train_eval, ang_mean, ang_std)
+                    Y_val_eval = _apply_zscore(Y_val_eval, ang_mean, ang_std)
+                    Y_test_eval = _apply_zscore(Y_test_eval, ang_mean, ang_std)
+                    Y_train = Y_train_eval.clone()
+                    Y_val = Y_val_eval.clone()
+                    Y_test = Y_test_eval.clone()
+                if smoothing_enabled:
+                    Y_train = smooth_targets(Y_train, smoothing_cfg)
                 train_ds = TensorDataset(X_train, Y_train)
-                val_ds = TensorDataset(X_val, Y_val)
-                test_ds = TensorDataset(X_test, Y_test)
+                val_ds = TensorDataset(X_val, Y_val_eval)
+                test_ds = TensorDataset(X_test, Y_test_eval)
                 logging.info("Fold preload_to_ram=True, N_train=%d N_val=%d N_test=%d", len(train_ds), len(val_ds), len(test_ds))
                 preloaded = True
             else:
@@ -539,7 +582,7 @@ def main() -> int:
                     amp_enabled,
                     scaler,
                 )
-                val_rmse, _, _, _, _ = evaluate_regression(model, val_loader, device, amp_enabled)
+                val_rmse, _, _, _, _, _, _ = evaluate_regression(model, val_loader, device, amp_enabled)
                 epoch_time = time.time() - t0
                 throughput = (len(train_ds) / epoch_time) if epoch_time > 0 else 0.0
                 logging.info("fold=%s epoch=%d train_loss=%.4f val_rmse=%.4f time=%.2fs throughput=%.1f samples/s", heldout_subject, epoch, train_loss, val_rmse, epoch_time, throughput)
@@ -565,14 +608,24 @@ def main() -> int:
             logging.error("Eval-only requested but checkpoint missing: %s", ckpt_path)
             return 1
 
-        test_rmse, test_r2, joint_rmse, y_true, y_pred = evaluate_regression(model, test_loader, device, amp_enabled)
+        _, _, _, _, _, y_true_norm, y_pred_norm = evaluate_regression(model, test_loader, device, amp_enabled)
+        y_true = _denormalize(y_true_norm, ang_mean, ang_std)
+        y_pred = _denormalize(y_pred_norm, ang_mean, ang_std)
+        test_rmse = rmse(y_true, y_pred)
+        test_mae = mae(y_true, y_pred)
+        test_r2 = r2_score(y_true, y_pred)
+        joint_rmse = rmse_per_joint(y_true, y_pred)
         joint_rmse_all.append(joint_rmse)
         metrics_rows.append(
             {
                 "heldout_subject": heldout_subject,
                 "rmse": test_rmse,
+                "mae": test_mae,
                 "r2": test_r2,
                 "n_windows": len(test_df),
+                "student_params_total": count_parameters(model),
+                "target_smoothing_enabled": smoothing_enabled,
+                "target_smoothing_method": smoothing_cfg.get("method", "none") if smoothing_enabled else "none",
             }
         )
 
@@ -584,6 +637,8 @@ def main() -> int:
 
     mean_rmse = float(np.mean([r["rmse"] for r in metrics_rows])) if metrics_rows else 0.0
     std_rmse = float(np.std([r["rmse"] for r in metrics_rows])) if metrics_rows else 0.0
+    mean_mae = float(np.mean([r["mae"] for r in metrics_rows])) if metrics_rows else 0.0
+    std_mae = float(np.std([r["mae"] for r in metrics_rows])) if metrics_rows else 0.0
     mean_r2 = float(np.mean([r["r2"] for r in metrics_rows])) if metrics_rows else 0.0
 
     joint_rmse_mean = np.mean(np.stack(joint_rmse_all), axis=0) if joint_rmse_all else np.array([])
@@ -611,28 +666,48 @@ def main() -> int:
         f.write("# Phase 5 Student Baseline Report\n\n")
         f.write("## Summary\n")
         f.write(f"- folds: {len(metrics_rows)}\n")
-        f.write(f"- mean_rmse: {mean_rmse:.4f}\n")
-        f.write(f"- std_rmse: {std_rmse:.4f}\n")
+        f.write(f"- mean_rmse_deg: {mean_rmse:.4f}\n")
+        f.write(f"- std_rmse_deg: {std_rmse:.4f}\n")
+        f.write(f"- mean_mae_deg: {mean_mae:.4f}\n")
+        f.write(f"- std_mae_deg: {std_mae:.4f}\n")
         f.write(f"- mean_r2: {mean_r2:.4f}\n\n")
         f.write(f"- target_joints: {target_joints}\n\n")
+        f.write("## Supervision\n")
+        if smoothing_enabled:
+            f.write(
+                f"- target smoothing: enabled (`{smoothing_cfg.get('method', 'gaussian')}`, sigma={smoothing_cfg.get('sigma', 1.0)}, kernel_size={smoothing_cfg.get('kernel_size', 'auto')})\n"
+            )
+            f.write("- smoothing applied to training targets only; validation and final test metrics use unsmoothed targets\n\n")
+        else:
+            f.write("- target smoothing: disabled\n\n")
         f.write("## Per-Fold Metrics\n")
-        f.write("| subject | rmse | r2 | n_windows |\n|---|---|---|---|\n")
+        f.write("| subject | rmse_deg | mae_deg | r2 | n_windows |\n|---|---|---|---|---|\n")
         for row in metrics_rows:
-            f.write(f"| {row['heldout_subject']} | {row['rmse']:.4f} | {row['r2']:.4f} | {row['n_windows']} |\n")
+            f.write(f"| {row['heldout_subject']} | {row['rmse']:.4f} | {row['mae']:.4f} | {row['r2']:.4f} | {row['n_windows']} |\n")
         f.write("\n")
         if plot_paths:
             f.write("## Plots\n")
             for p in plot_paths + example_plots:
                 f.write(f"- {p}\n")
 
-    pd.DataFrame(metrics_rows).to_csv(os.path.join(run_dir, "tables", "per_subject_metrics.csv"), index=False)
+    per_subject_df = pd.DataFrame(metrics_rows)
+    per_subject_df.to_csv(os.path.join(run_dir, "tables", "per_subject_metrics.csv"), index=False)
+    per_subject_df.to_csv(os.path.join(results_dir, "per_subject_metrics.csv"), index=False)
     metrics_payload = {
         "phase": "phase5_student_baseline",
         "mean_rmse": mean_rmse,
         "std_rmse": std_rmse,
+        "mean_mae": mean_mae,
+        "std_mae": std_mae,
         "mean_r2": mean_r2,
         "n_folds": len(metrics_rows),
         "target_joints": target_joints,
+        "target_smoothing": {
+            "enabled": smoothing_enabled,
+            "method": smoothing_cfg.get("method", "none") if smoothing_enabled else "none",
+            "sigma": smoothing_cfg.get("sigma"),
+            "kernel_size": smoothing_cfg.get("kernel_size"),
+        },
         "run_dir": run_dir,
         "report_path": report_path,
     }
@@ -642,6 +717,7 @@ def main() -> int:
         "phase": "phase5_student_baseline",
         "run_dir": run_dir,
         "mean_rmse": f"{mean_rmse:.4f}",
+        "mean_mae": f"{mean_mae:.4f}",
         "mean_r2": f"{mean_r2:.4f}",
         "n_folds": str(len(metrics_rows)),
     }

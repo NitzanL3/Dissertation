@@ -196,3 +196,91 @@ No figures logged yet. This file will be appended automatically after runs.
 - runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_knee_angle_l.png: Phase 8 joint importance knee_angle_l (kd)
 - runs/2026-03-16/phase8_200k_bigru/plots/by_joint_channel_importance/kd_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (kd)
 - runs/2026-03-16/phase9_200k_bigru/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-04-02/phase5_student_baseline_wide_263k/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student baseline).
+- runs/2026-04-02/phase5_student_baseline_wide_263k/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student baseline).
+- runs/2026-04-02/phase5_student_baseline_wide_263k/plots/pred_vs_true.png: Predicted vs true scatter (student baseline, joint 0).
+- runs/2026-04-02/phase5_student_baseline_wide_263k/plots/error_hist.png: Distribution of prediction errors (student baseline).
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/channel_importance_bar_kd.png: Phase 8 channel importance (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/time_importance_curve_kd.png: Phase 8 time importance (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/time_x_channel_heatmap_kd.png: Phase 8 time-channel heatmap (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_knee_angle_r.png: Phase 8 joint importance knee_angle_r (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_knee_angle_l.png: Phase 8 joint importance knee_angle_l (kd)
+- /tmp/phase8_bench/2026-04-05/bench_200k/plots/by_joint_channel_importance/kd_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (kd)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/channel_importance_bar_baseline.png: Phase 8 channel importance (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/time_importance_curve_baseline.png: Phase 8 time importance (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/time_x_channel_heatmap_baseline.png: Phase 8 time-channel heatmap (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_knee_angle_r.png: Phase 8 joint importance knee_angle_r (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_knee_angle_l.png: Phase 8 joint importance knee_angle_l (baseline)
+- runs/2026-04-05/phase8_baseline_lightweight/plots/by_joint_channel_importance/baseline_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (baseline)
+- runs/2026-04-08/phase5_wide_263k_refresh_deg_eval/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student baseline).
+- runs/2026-04-08/phase5_wide_263k_refresh_deg_eval/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student baseline).
+- runs/2026-04-08/phase5_wide_263k_refresh_deg_eval/plots/pred_vs_true.png: Predicted vs true scatter (student baseline, joint 0).
+- runs/2026-04-08/phase5_wide_263k_refresh_deg_eval/plots/error_hist.png: Distribution of prediction errors (student baseline).
+- runs/2026-04-08/phase5_baseline_refresh_deg_eval/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student baseline).
+- runs/2026-04-08/phase5_baseline_refresh_deg_eval/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student baseline).
+- runs/2026-04-08/phase5_baseline_refresh_deg_eval/plots/pred_vs_true.png: Predicted vs true scatter (student baseline, joint 0).
+- runs/2026-04-08/phase5_baseline_refresh_deg_eval/plots/error_hist.png: Distribution of prediction errors (student baseline).
+- runs/2026-04-08/phase5_student_baseline_smoothed/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student baseline).
+- runs/2026-04-08/phase5_student_baseline_smoothed/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student baseline).
+- runs/2026-04-08/phase5_student_baseline_smoothed/plots/pred_vs_true.png: Predicted vs true scatter (student baseline, joint 0).
+- runs/2026-04-08/phase5_student_baseline_smoothed/plots/error_hist.png: Distribution of prediction errors (student baseline).
+- runs/2026-04-08/phase5_student_baseline_wide_263k_smoothed/plots/rmse_per_subject.png: LOSO RMSE per held-out subject (student baseline).
+- runs/2026-04-08/phase5_student_baseline_wide_263k_smoothed/plots/rmse_per_joint.png: Per-joint RMSE mean±std across LOSO folds (student baseline).
+- runs/2026-04-08/phase5_student_baseline_wide_263k_smoothed/plots/pred_vs_true.png: Predicted vs true scatter (student baseline, joint 0).
+- runs/2026-04-08/phase5_student_baseline_wide_263k_smoothed/plots/error_hist.png: Distribution of prediction errors (student baseline).
+- runs/2026-04-10/phase9_wide_baseline_263k/plots/latency_distribution.png: Phase 9 latency distribution (ms per window) by model/device/batch size.
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/channel_importance_bar_baseline.png: Phase 8 channel importance (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/channel_importance_bar.png: Phase 8 channel importance (primary model)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/time_importance_curve_baseline.png: Phase 8 time importance (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/time_importance_curve.png: Phase 8 time importance (primary model)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/time_x_channel_heatmap_baseline.png: Phase 8 time-channel heatmap (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/time_x_channel_heatmap.png: Phase 8 time-channel heatmap (primary model)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_pelvis_tilt.png: Phase 8 joint importance pelvis_tilt (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_hip_flexion_r.png: Phase 8 joint importance hip_flexion_r (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_knee_angle_r.png: Phase 8 joint importance knee_angle_r (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_ankle_angle_r.png: Phase 8 joint importance ankle_angle_r (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_hip_flexion_l.png: Phase 8 joint importance hip_flexion_l (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_knee_angle_l.png: Phase 8 joint importance knee_angle_l (baseline)
+- runs/2026-04-10/phase8_wide_baseline_263k/plots/by_joint_channel_importance/baseline_ankle_angle_l.png: Phase 8 joint importance ankle_angle_l (baseline)
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_quat_drift_random_walk.png: Phase 7 plot: robustness_quat_drift_random_walk.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_quat_quantization.png: Phase 7 plot: robustness_quat_quantization.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_quat_rotation_jitter.png: Phase 7 plot: robustness_quat_rotation_jitter.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/robustness_quat_session_bias.png: Phase 7 plot: robustness_quat_session_bias.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-04-10/phase7_wide_baseline_263k/plots/example_2.png: Phase 7 plot: example_2.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/per_joint_rmse_compare.png: Phase 7 plot: per_joint_rmse_compare.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/fold_rmse_distribution.png: Phase 7 plot: fold_rmse_distribution.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_axis_rotation.png: Phase 7 plot: robustness_axis_rotation.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_bias.png: Phase 7 plot: robustness_bias.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_drift.png: Phase 7 plot: robustness_drift.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_dropout.png: Phase 7 plot: robustness_dropout.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_gaussian_noise.png: Phase 7 plot: robustness_gaussian_noise.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_quat_drift_random_walk.png: Phase 7 plot: robustness_quat_drift_random_walk.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_quat_quantization.png: Phase 7 plot: robustness_quat_quantization.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_quat_rotation_jitter.png: Phase 7 plot: robustness_quat_rotation_jitter.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/robustness_quat_session_bias.png: Phase 7 plot: robustness_quat_session_bias.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/example_0.png: Phase 7 plot: example_0.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/example_1.png: Phase 7 plot: example_1.png
+- runs/2026-04-10/phase7_wide_baseline_263k_rerun/plots/example_2.png: Phase 7 plot: example_2.png
